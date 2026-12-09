@@ -1,7 +1,7 @@
-/* Content for the /zakat-calculator/ landing pages.
+/* Archived content for the retired /zakat-calculator/ landing pages.
  *
- * This is the only file to edit when page copy changes. Run
- * `node scripts/build-zakat-pages.js` afterwards to regenerate the HTML.
+ * The generator is disabled. Review the methodology claims and the policy
+ * appendix in the app's US launch audit before approving republication.
  *
  * Plain text only — no HTML entities. The generator escapes for HTML and
  * JSON.stringify escapes for JSON-LD. Typographic characters (’ — “ ”) are
@@ -80,7 +80,7 @@ const madhhabPages = [
         { k: 'Gold jewellery worn regularly, 25g', v: 'Exempt' },
         { k: 'Less: credit card and bills due within the year', v: '− $1,500' },
         { k: 'Zakatable base', v: '$8,500', total: true },
-        { k: 'Zakat due at 2.5%', v: '$213', total: true, final: true },
+        { k: 'Zakat due at 2.5%', v: '$212.50', total: true, final: true },
       ],
       note:
         'The threshold here is the silver figure, around $1,418, so this person is comfortably liable. Had the gold threshold of roughly $12,994 been used instead, the same person would owe nothing at all. That single choice is the difference between a Zakat bill and none, which is why BarakahFlow asks rather than assumes.',
@@ -568,7 +568,7 @@ const regionalPages = [
         q: 'What is the nisab in AED right now?',
         a: [
           'On the AAOIFI standard the threshold is the lower of the two metals, which is silver at 595 grams. At the gold and silver prices current at the time of writing that is roughly AED 5,206, against roughly AED 47,721 for the 85 gram gold threshold.',
-          'These figures move with the metal price. BarakahFlow refreshes them from live international spot prices roughly every thirty seconds while the calculator is open, so you are not working from a number someone published last year.',
+          'These figures move with the metal price. The estimator checks spot prices on opening and when you change currency.',
         ],
       },
       {
@@ -963,7 +963,7 @@ const regionalPages = [
         q: 'What is the nisab in the UK right now?',
         a: [
           'On the silver threshold of 595 grams, roughly £1,106 at the metal prices current at the time of writing. The gold threshold of 85 grams is roughly £10,135.',
-          'The National Zakat Foundation publishes an updated figure and most UK Muslims follow it. BarakahFlow prices the same thresholds from live spot rates in sterling, refreshing while the calculator is open.',
+          'The National Zakat Foundation publishes an updated figure and most UK Muslims follow it. BarakahFlow prices the same thresholds from live spot rates in sterling, when the estimator opens or the selected currency changes.',
         ],
       },
       {
@@ -1065,7 +1065,7 @@ const regionalPages = [
         q: 'What is the nisab in US dollars?',
         a: [
           'On the silver threshold of 595 grams, roughly $1,418 at the metal prices current at the time of writing. The gold threshold of 85 grams is roughly $12,994.',
-          'FCNA and AMJA both work from silver, so that is the figure most American Muslims use. BarakahFlow prices it from live international spot rates and refreshes while the calculator is open.',
+          'FCNA and AMJA both work from silver, so that is the figure most American Muslims use. BarakahFlow prices it from live international spot rates when the estimator opens or the selected currency changes.',
         ],
       },
       {

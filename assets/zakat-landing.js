@@ -78,22 +78,11 @@
   // 2. Quick-estimate widget
   // ---------------------------------------------------------------
 
-  /* The entire calculation. Deliberately one line.
-   *
-   * This is a rough headline figure for someone who has landed from a
-   * search result and wants a number in five seconds. It assumes the
-   * visitor is already above nisab and has already netted off whatever
-   * their school lets them deduct. It does NOT apply debt rules,
-   * jewellery rules, nisab checks, hawl timing, gold purity, or any
-   * madhhab or regional position — those live in one place, the app,
-   * and are not duplicated here. Every page says so on screen. */
+  // Round up only the final estimate. At 2.5%, one cent is due for every
+  // forty cents of net qualifying wealth (or fraction thereof).
   function estimateZakat(wealth) {
-    return wealth * 0.025;
+    return Math.ceil(Math.round(wealth * 100) / 40) / 100;
   }
-
-  /* Always two decimals, never rounded to whole units. The app rounds the
-   * final Zakat figure up; this widget deliberately shows the bare product
-   * instead, so it cannot be mistaken for the app's answer. */
   function formatMoney(value, currency, decimals) {
     var dp = typeof decimals === "number" ? decimals : 2;
     try {
@@ -115,20 +104,22 @@
     var currencySelect = estForm.querySelector("[data-est-currency]");
     var resultEl = estForm.querySelector("[data-est-result]");
 
+    resultEl.setAttribute("role", "status");
+    var assumptions = document.createElement("p");
+    assumptions.textContent = "Assumes a completed lunar year, nisab already met, and net qualifying wealth after deductions. Educational estimate at 2.5%.";
+    estForm.appendChild(assumptions);
+
     var renderEstimate = function () {
-      var typed = amountInput.value || "";
+      var raw = amountInput.value.trim();
       var currency = currencySelect ? currencySelect.value : "USD";
-
-      // Strip grouping separators and currency symbols, but treat a minus
-      // sign as invalid rather than silently discarding it — otherwise
-      // "-500" would be read as 500 and quietly produce a positive figure.
-      var raw = typed.indexOf("-") === -1 ? typed.replace(/[^0-9.]/g, "") : "";
-      var wealth = parseFloat(raw);
-
-      if (!isFinite(wealth) || wealth <= 0) {
-        resultEl.textContent = formatMoney(0, currency);
+      var wealth = Number(raw.replace(/,/g, ""));
+      if (raw && (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(raw) ||
+          !Number.isSafeInteger(Math.round(wealth * 100)))) {
+        amountInput.setAttribute("aria-invalid", "true");
+        resultEl.textContent = "Enter a nonnegative amount with up to two decimal places.";
         return;
       }
+      amountInput.removeAttribute("aria-invalid");
 
       resultEl.textContent = formatMoney(estimateZakat(wealth), currency);
     };
@@ -143,57 +134,38 @@
   // 3. Live nisab currency figures (progressive upgrade only)
   // ---------------------------------------------------------------
 
-  /* Each [data-nisab] element already contains a server-delivered figure
-   * and carries the metal, the gram weight and the currency it was
-   * rendered in. If the feed answers we swap in a live number; if it does
-   * not, or JavaScript never runs, the static figure simply stays put.
-   * This is a unit conversion (price per gram x grams), not Zakat logic. */
   var PRICE_ENDPOINT = "https://app.barakahflowapp.com/api/gold-price";
   var nisabEls = document.querySelectorAll("[data-nisab]");
+  var asOfEls = document.querySelectorAll("[data-nisab-asof]");
+  var quoteRequest = 0;
+
+  async function updateThresholds() {
+    var request = ++quoteRequest;
+    var selected = currencySelect ? currencySelect.value : document.body.dataset.pageCurrency || "USD";
+    nisabEls.forEach(function (el) { el.textContent = "—"; });
+    asOfEls.forEach(function (el) { el.textContent = "Loading prices in " + selected; });
+    try {
+      var response = await fetch(PRICE_ENDPOINT + "?currency=" + encodeURIComponent(selected));
+      if (!response.ok) throw new Error("Unavailable");
+      var data = await response.json();
+      if (request !== quoteRequest) return;
+      if (data.currency !== selected || data.isStale || data.isFallback || data.fxFallback ||
+          !Number.isFinite(Date.parse(data.asOf)) ||
+          !(data.price_per_gram_gold > 0 && data.price_per_gram_silver > 0)) throw new Error("Unavailable");
+      nisabEls.forEach(function (el) {
+        var price = el.dataset.nisab === "gold" ? data.price_per_gram_gold : data.price_per_gram_silver;
+        el.textContent = "≈ " + formatMoney(price * Number(el.dataset.grams), selected, 2);
+      });
+      asOfEls.forEach(function (el) { el.textContent = "Market observation " + data.asOf.slice(0, 10); });
+    } catch {
+      if (request !== quoteRequest) return;
+      asOfEls.forEach(function (el) { el.textContent = "Verified prices unavailable in " + selected; });
+    }
+  }
 
   if (nisabEls.length) {
-    var currency = document.body.getAttribute("data-page-currency") || "USD";
-
-    fetch(PRICE_ENDPOINT + "?currency=" + encodeURIComponent(currency), {
-      headers: { Accept: "application/json" },
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error("price feed " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        var goldPerGram = Number(data.price_per_gram_gold);
-        var silverPerGram = Number(data.price_per_gram_silver);
-        if (!isFinite(goldPerGram) || !isFinite(silverPerGram)) return;
-        if (goldPerGram <= 0 || silverPerGram <= 0) return;
-
-        nisabEls.forEach(function (el) {
-          var metal = el.getAttribute("data-nisab");
-          var grams = parseFloat(el.getAttribute("data-grams"));
-          if (!isFinite(grams) || grams <= 0) return;
-
-          var perGram = metal === "gold" ? goldPerGram : metal === "silver" ? silverPerGram : NaN;
-          if (!isFinite(perGram)) return;
-
-          el.textContent = "≈ " + formatMoney(perGram * grams, currency, 0);
-        });
-
-        var asOfEls = document.querySelectorAll("[data-nisab-asof]");
-        if (asOfEls.length && data.asOf) {
-          var stamp = new Date(data.asOf);
-          if (!isNaN(stamp.getTime())) {
-            var label = data.isFallback
-              ? "Live feed unavailable, showing last known prices"
-              : "Live spot price, " + stamp.toLocaleDateString("en-GB", {
-                  day: "numeric", month: "short", year: "numeric",
-                });
-            asOfEls.forEach(function (el) { el.textContent = label; });
-          }
-        }
-      })
-      .catch(function () {
-        /* Static figures already on the page stand. Nothing to do. */
-      });
+    updateThresholds();
+    if (currencySelect) currencySelect.addEventListener("change", updateThresholds);
   }
 
   // ---------------------------------------------------------------
