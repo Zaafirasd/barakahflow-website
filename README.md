@@ -77,7 +77,7 @@ Evidence is written to the parent checkout's ignored `output/website-refresh` di
 
 ## Deployment
 
-The current Android download is **1.3.0 (version code 8)**, published 18 November 2026. It adds the optional Quick Add microphone in Quick Spend. The signed APK uses the same application ID and signing certificate as 1.1.0 and 1.2.0, so either version can upgrade in place. The checksum is published at `downloads/barakahflow.apk.sha256`.
+The current Android download is **1.3.0 (version code 8)**, updated 12 December 2026. This build keeps the Bāʼ centered while Android adjusts the system bars and the welcome screen loads. It retains the optional Quick Add microphone in Quick Spend. The signed APK uses the same application ID and signing certificate as 1.1.0 and 1.2.0, so either version can upgrade in place. The checksum is published at `downloads/barakahflow.apk.sha256`.
 
 Static site — 1-click deployment to **Vercel** or **GitHub Pages**. No build required; edit and push.
 
