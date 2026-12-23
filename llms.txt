@@ -11,6 +11,14 @@
 - Account deletion: https://barakahflowapp.com/delete-account
 - Contact: barakahflowapp@gmail.com
 
+## Public guides
+
+- Budgeting from payday to payday: https://barakahflowapp.com/muslim-budgeting
+- Manual expense tracking: https://barakahflowapp.com/expense-tracker
+- Bills and subscriptions: https://barakahflowapp.com/bill-tracker
+- Hajj and Umrah savings planner: https://barakahflowapp.com/hajj-umrah-savings
+- In-app Zakat calculator guide and access limits: https://barakahflowapp.com/zakat-guide
+
 ## Current capabilities
 
 - Summary dashboard with a cash-balance Barakah Card, account balances, budget progress, upcoming bills and savings.

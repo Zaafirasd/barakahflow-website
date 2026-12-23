@@ -205,6 +205,9 @@ h1 em{font-style:normal;color:var(--accent)}
 }
 .faq{grid-template-columns:40% 53%;align-items:start;border-top:1px solid var(--line)}
 .faq .text-link{margin-top:1rem}
+.guide-links{display:grid;gap:0;margin-top:1.5rem;font-size:.96rem}
+.guide-links a{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--accent);min-height:2.8rem}
+.guide-links a::after{content:"→" / "";flex:none}
 .answers details{border-bottom:1px solid var(--line)}
 summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.45rem 0;font-weight:600;font-size:1.1rem;letter-spacing:-.03em;cursor:pointer;line-height:1.4}
 summary::-webkit-details-marker{display:none}

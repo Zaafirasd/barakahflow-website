@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { mkdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { createPreviewServer, root } from './preview.mjs';
+import { guides } from './guides.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -103,18 +104,42 @@ try{
  await p.goto(origin);await p.screenshot({path:out+'nojs.png'});
  assert.equal(await p.locator('.hero-card').isVisible(),true);
  assert.ok(await p.locator('footer [href="/terms"]').isVisible());
+ for(const {slug} of guides){
+   await p.goto(origin+slug);
+   assert.ok(await p.locator('article h2').first().isVisible());
+   assert.equal(await p.locator('.planner:visible').count(),0);
+ }
  const q=await browser.newPage({colorScheme:'dark'});
  await q.addInitScript(()=>Object.defineProperty(window,'localStorage',{get:()=>{throw new Error('blocked')}}));
  await q.goto(origin); await q.click('.theme');assert.equal(await q.locator('html').getAttribute('data-theme'),'light');
  await p.close(); await q.close();
  const tests=[];
-const files=['index','privacy-policy','terms','delete-account','support'];
+const files=['index','privacy-policy','terms','delete-account','support', ...guides.map(g=>g.slug)];
 await Promise.all(['light','dark'].map(async colorScheme=>{
  const p=await browser.newPage({viewport:{width:1440,height:900},colorScheme,reducedMotion:'reduce'});
  p.on('pageerror',e=>issues.push(e.message));
  p.on('response',r=>{if(r.status()>=400)issues.push('failed '+r.url())});
  for(let file of files){
   await p.goto(origin+(file==='index'?'':file));
+  if(file==='hajj-umrah-savings'){
+    const result = p.locator('.planner output');
+    assert.equal(await result.innerText(),'500 per month · 3,000 left to save');
+    await p.locator('#target').focus();
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'saved');
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'months');
+    await p.fill('#months','0');
+    assert.match(await result.innerText(),/whole month/);
+    await p.fill('#months','7');
+    assert.match(await result.innerText(),/^428\.58 per month/);
+    await p.fill('#saved','7500');
+    assert.match(await result.innerText(),/Target reached/);
+    await p.fill('#saved','');
+    assert.match(await result.innerText(),/positive target/);
+    await p.fill('#saved','4500');
+    await p.fill('#months','6');
+  }
   await p.addScriptTag({path:axe});
   await p.evaluate(async()=>{await document.fonts.ready; for(let img of document.images) img.loading='eager';await Promise.all([...document.images].map(i=>i.decode()))});
   for(let width of [320,360,390,430,540,601,720,721,768,820,821,940,960,1024,1280,1440,1920]){
@@ -135,7 +160,7 @@ await Promise.all(['light','dark'].map(async colorScheme=>{
      if(percent===100&&[390,1440].includes(width)){
         const violations=await p.evaluate(async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag21a']}})).violations.map(v=>[v.id,v.nodes.slice(0,4).map(n=>[n.target,n.failureSummary.slice(-135)])]));
         if(violations.length)issues.push({file,width,colorScheme,violations});
-        if(file==='privacy-policy'||file==='terms')await p.screenshot({path:out+file+'-'+width+'-'+colorScheme+'.png'});
+        if(file==='privacy-policy'||file==='terms'||file==='hajj-umrah-savings'||file==='zakat-guide')await p.screenshot({path:out+file+'-'+width+'-'+colorScheme+'.png'});
      }
      if(percent!==100)await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
    }

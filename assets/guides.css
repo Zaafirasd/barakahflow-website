@@ -1,0 +1,30 @@
+.guide nav{gap:.75rem;color:var(--muted);line-height:1.5}
+.guide nav a{color:var(--accent);flex:none}
+.guide .lead{max-width:46rem}
+.guide-body{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:8%;align-items:start;border-top:1px solid var(--line);margin-top:2.5rem;padding-top:2.5rem}
+.guide article .btn{width:fit-content;margin-top:2rem}
+.guide figure{position:sticky;top:calc(var(--header) + 1rem);margin:0;text-align:center}
+.guide figure img{margin:auto;max-height:calc(100dvh - var(--header) - 6rem);width:auto;border-radius:1.5rem;box-shadow:0 .8rem 2.4rem -.8rem var(--shade);border:1px solid var(--line)}
+.guide figcaption{margin-top:1rem}
+.planner{container-type:inline-size;background:var(--panel);border-radius:1rem;padding:clamp(1rem,3vw,1.75rem)}
+.planner p{font-size:.93rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:1rem}
+.fields label{font-size:.9rem;font-weight:620;display:flex;flex-direction:column;justify-content:space-between;gap:.4rem}
+.fields input{width:100%;padding:.7rem;font:inherit;font-size:1rem;background:var(--surface);color:var(--ink);border:1px solid var(--muted);border-radius:.5rem}
+.planner output{display:block;margin-top:1rem;color:var(--accent);font-size:1.16rem;font-weight:650}
+@container (max-width:29rem){
+  .fields label:last-child{grid-column:1/-1}
+}
+@container (max-width:20rem){
+  .guide nav{display:block}
+  .guide nav span[aria-hidden]{padding:0 .5rem}
+}
+@container (max-width:50rem){
+  .guide-body{grid-template-columns:1fr;gap:2.5rem;margin-top:2rem;padding-top:2rem}
+  .guide figure{position:static}
+  .guide figure img{max-width:min(100%,19rem)}
+}
+@media print{
+  .guide-body{display:block}
+  .guide figure,.guide .btn{display:none}
+}

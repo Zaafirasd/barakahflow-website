@@ -3,28 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>BarakahFlow | Mindful Personal Finance for Muslims</title>
-  <meta name="description" content="A calmer way to manage your money. Track spending, plan bills and budgets, build savings goals, and grow your Barakah Card through thoughtful check-ins. Free on web and Android.">
+  <title>BarakahFlow | Free Budgeting &amp; Expense Tracker for Muslims</title>
+  <meta name="description" content="Track expenses without linking a bank, budget from payday to payday, manage recurring bills and save for Hajj or Umrah. Free on the web and Android.">
   <meta name="author" content="BarakahFlow Team">
   <meta name="application-name" content="BarakahFlow">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="Xb4HSstrvjN2jIbz3hPv6uaB7ksS0DmFSPC0CrZqFYA">
   <link rel="canonical" href="https://barakahflowapp.com/">
   <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/Images/icon-192.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="/Images/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/manifest.json">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://barakahflowapp.com/">
-  <meta property="og:title" content="BarakahFlow | Mindful Money, Everyday Barakah">
-  <meta property="og:description" content="Spending, bills, budgets and savings. One clear picture, with a Barakah Card that grows with your financial habits.">
+  <meta property="og:title" content="BarakahFlow | Free Budgeting App for Muslims">
+  <meta property="og:description" content="Track spending, plan bills and save for Hajj or Umrah. Get started on the web or Android without connecting a bank.">
   <meta property="og:image" content="https://barakahflowapp.com/assets/social-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="BarakahFlow: mindful money, everyday barakah. Emerald and Midnight Gold Barakah Cards.">
   <meta property="og:site_name" content="BarakahFlow">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BarakahFlow | Mindful Money, Everyday Barakah">
-  <meta name="twitter:description" content="A calmer way to track spending, plan your month, and save for what matters.">
+  <meta name="twitter:title" content="BarakahFlow | Free Budgeting App for Muslims">
+  <meta name="twitter:description" content="Track spending, plan bills and save for Hajj or Umrah. Get started on the web or Android without connecting a bank.">
   <meta name="twitter:image" content="https://barakahflowapp.com/assets/social-preview.jpg">
   <meta name="theme-color" content="#f3f7f4">
   <link rel="preload" as="font" type="font/woff2" href="/assets/montserrat.woff2" crossorigin>
@@ -38,6 +39,9 @@
   "@graph": [
     {
       "@type": "WebSite",
+      "@id": "https://barakahflowapp.com/#website",
+      "publisher": { "@id": "https://barakahflowapp.com/#organization" },
+      "inLanguage": "en",
       "name": "BarakahFlow",
       "alternateName": [
         "Barakah Flow",
@@ -47,17 +51,23 @@
     },
     {
       "@type": "Organization",
+      "@id": "https://barakahflowapp.com/#organization",
       "name": "BarakahFlow",
       "url": "https://barakahflowapp.com/",
       "logo": "https://barakahflowapp.com/Images/icon-512.png"
     },
     {
       "@type": "SoftwareApplication",
+      "@id": "https://barakahflowapp.com/#app",
+      "publisher": { "@id": "https://barakahflowapp.com/#organization" },
       "name": "BarakahFlow",
       "operatingSystem": "Web, Android",
       "applicationCategory": "FinanceApplication",
       "url": "https://app.barakahflowapp.com/",
-      "description": "Personal finance for Muslims: manual spending records, account balances, category budgets, recurring bills, savings goals and Barakah Cards with guided check-ins.",
+      "downloadUrl": "https://barakahflowapp.com/downloads/barakahflow.apk",
+      "screenshot": "https://barakahflowapp.com/assets/home-light.webp",
+      "isAccessibleForFree": true,
+      "description": "A free personal finance app for Muslims with manual expense tracking, category budgets, recurring bills, savings goals and Barakah Cards.",
       "featureList": [
         "Barakah Card collection with earned editions",
         "Guided financial check-ins",
@@ -65,7 +75,8 @@
         "Multi-account balances",
         "Category budgets",
         "Recurring bills",
-        "Savings goals",
+        "Savings goals for Hajj, Umrah and everyday needs",
+        "Zakat estimates for eligible accounts",
         "Multiple currencies",
         "Light and dark themes"
       ],
@@ -84,6 +95,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. You can use BarakahFlow for free, with no subscription or ads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does BarakahFlow support Islamic budgeting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can plan for giving and family support alongside household bills, track savings for Hajj or Umrah and review your spending each week. Select accounts also have access to educational Zakat estimates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I track accounts in different currencies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Keep each account in its own currency and choose a display currency for your combined balance. For example, you can track a dirham account and a pound account together."
           }
         },
         {
@@ -155,7 +182,7 @@
     <div class="sky" aria-hidden="true"></div>
     <div class="intro">
       <h1 id="intro">Mindful money.<br><em>Everyday barakah.</em></h1>
-      <p>Personal finance for Muslims. Track spending, plan bills <br>and save for goals like Umrah.</p>
+      <p>A free budgeting app for Muslims. Track expenses, <br>plan bills and save for Hajj or Umrah.</p>
       <div class="actions">
         <a class="btn primary" href="https://app.barakahflowapp.com/" data-track="app">Get started free <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
         <a class="btn secondary" href="#features" id="watch"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-play" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path><circle cx="12" cy="12" r="10"></circle></svg> Take a tour</a>
@@ -180,7 +207,7 @@
 
   <section id="features" class="tour wrap split" aria-labelledby="tour-title">
     <div class="copy">
-      <p class="label">Inside the app</p>
+      <p class="label">Spending, bills and savings</p>
       <h2 id="tour-title">A day with <br>BarakahFlow.</h2>
       <div class="steps" role="group" aria-label="Explore the app">
         <button type="button" data-step="home" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-receipt-text" aria-hidden="true"><path d="M13 16H8"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"></path></svg><span>Spending</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
@@ -242,14 +269,14 @@
     <div class="copy">
       <p class="label">Zakat calculator preview</p>
       <h2 id="zakat-heading">How an estimate <br>comes together.</h2>
-      <p>Three questions guide you through the calculation. Explore the steps using sample screens.</p>
+      <p>See how the in-app Zakat calculator uses your assets, chosen method and dates to prepare an estimate.</p>
       <div class="questions" role="group" aria-label="Zakat walkthrough">
         <button type="button" data-zakat="wealth" aria-pressed="true"><span>1</span>What do you own? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
         <button type="button" data-zakat="zakat" aria-pressed="false"><span>2</span>Which method do you follow? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
         <button type="button" data-zakat="timing" aria-pressed="false"><span>3</span>Has a full year passed? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
       </div>
       <p id="explanation" aria-live="polite">Start with cash and savings, then add other assets and debts that apply to you.</p>
-      <p class="fine">Available to select accounts. Estimates are educational. For guidance on your circumstances, consult a qualified scholar.</p>
+      <p class="fine">Available to select accounts. Estimates are educational. For guidance on your circumstances, consult a qualified scholar. <a href="/zakat-guide">Read the Zakat calculator guide</a>.</p>
     </div>
     <div class="study">
       <div class="calculation">
@@ -261,11 +288,20 @@
   <section class="faq wrap" id="faq" aria-labelledby="faq-title">
     <div>
       <p class="label">FAQs</p>
-      <h2 id="faq-title">Good questions.</h2>
+      <h2 id="faq-title">Using BarakahFlow</h2>
+      <nav class="guide-links" aria-label="Personal finance guides">
+        <a href="/muslim-budgeting">Plan a monthly budget around payday</a>
+        <a href="/expense-tracker">Track expenses without linking a bank</a>
+        <a href="/bill-tracker">Track bills and subscriptions</a>
+        <a href="/hajj-umrah-savings">Calculate monthly Hajj or Umrah savings</a>
+        <a href="/zakat-guide">Prepare for a Zakat estimate</a>
+      </nav>
       <a class="text-link" href="/support">Visit support <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
     </div>
     <div class="answers">
       <details><summary>Is BarakahFlow free? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. You can use BarakahFlow for free, with no subscription or ads.</p></details>
+      <details><summary>How does BarakahFlow support Islamic budgeting? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></summary><p>You can plan for giving and family support alongside household bills, track savings for Hajj or Umrah and review your spending each week. Select accounts also have access to educational Zakat estimates.</p></details>
+      <details><summary>Can I track accounts in different currencies? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></summary><p>Yes. Keep each account in its own currency and choose a display currency for your combined balance. For example, you can track a dirham account and a pound account together.</p></details>
       <details><summary>Do I need to connect a bank? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>No. Add your starting balances and record income, expenses and transfers yourself. BarakahFlow doesn’t import transactions, move money or pay your bills.</p></details>
       <details><summary>How do I unlock Barakah Cards? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Start with Essential. Your first accepted check-in unlocks Emerald, then three accepted weekly check-ins unlock Midnight Gold. Eight accepted weekly check-ins in total and two full financial-period reviews unlock Pearl Platinum.</p><p>Weekly check-ins are at least seven days apart. You keep your editions even if you miss a week.</p></details>
       <details><summary>Can I pay Zakat through the app? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>No. Where available, the calculator helps you estimate Zakat using your own figures and chosen method. You arrange payment separately. A projection for a future date is different from an estimate due today.</p></details>

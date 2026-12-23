@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createPreviewServer, root } from './preview.mjs';
+import { guides } from './guides.mjs';
 
 const html = await readFile(resolve(root, 'index.html'), 'utf8');
 const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
@@ -18,13 +19,36 @@ for (const question of faq.mainEntity) {
   const plainAnswer = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
   assert(plainAnswer.includes(question.acceptedAnswer.text), 'Schema answer differs from visible FAQ');
 }
-const pages = ['index', 'privacy-policy', 'terms', 'support', 'delete-account'];
+const pages = ['index', 'privacy-policy', 'terms', 'support', 'delete-account', ...guides.map(g => g.slug)];
+const site = 'https://barakahflowapp.com';
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+assert.deepEqual(urls.sort(), pages.map(name => site + '/' + (name === 'index' ? '' : name)).sort());
+const robots = await readFile(resolve(root, 'robots.txt'), 'utf8');
+assert(robots.includes('Sitemap: ' + site + '/sitemap.xml'));
+assert.match(robots, /User-agent: \*\s+Allow: \/\s/);
+const titles = new Set();
+const descriptions = new Set();
 const ids = new Map();
 for (const name of pages) {
   const route = name === 'index' ? '/' : '/' + name;
   const source = await readFile(resolve(root, name + '.html'), 'utf8');
   assert(!/noindex|review draft|this draft is not in effect|prototype\//i.test(source), route + ': preview content');
   assert.equal((source.match(/<h1\b/g) || []).length, 1, route);
+  const title = source.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = source.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert(title && !titles.has(title), route + ': missing or repeated title');
+  assert(description && !descriptions.has(description), route + ': missing or repeated description');
+  titles.add(title);
+  descriptions.add(description);
+  if (name !== 'index') assert(html.includes('href="' + route + '"'), route + ': no direct link from homepage');
+  if (guides.some(g => g.slug === name)) {
+    const page = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(page.url, site + route);
+    assert.equal(page.description, description);
+    assert.deepEqual(page.breadcrumb.itemListElement.map(part => part.item), [site + '/', page.url]);
+    assert(source.includes('property="og:url" content="' + page.url + '"'));
+    assert(!source.includes('/zakat-calculator/'));
+  }
   assert(source.includes('rel="canonical" href="https://barakahflowapp.com' + route + '"'), route + ': canonical');
   assert(sitemap.includes('https://barakahflowapp.com' + route + '</loc>'), route + ': sitemap');
   const localIds = [...source.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
@@ -55,7 +79,7 @@ const server = createPreviewServer();
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 try {
   const origin = 'http://127.0.0.1:' + server.address().port;
-  for (const route of ['/', '/privacy-policy', '/terms', '/support', '/privacy-policy.html', '/terms.html', '/delete-account', '/manifest.json']) assert.equal((await fetch(origin + route)).status, 200, route);
+  for (const route of [...ids.keys(), '/privacy-policy.html', '/terms.html', '/manifest.json', '/robots.txt', '/sitemap.xml']) assert.equal((await fetch(origin + route)).status, 200, route);
   for (const slug of ['aaoifi', 'gulf', 'hanafi', 'hanbali', 'malaysia-indonesia', 'maliki', 'north-america-australia', 'shafii', 'singapore', 'south-asia', 'uk-europe']) {
     for (const suffix of ['', '.html', '/']) {
       const response = await fetch(origin + '/zakat-calculator/' + slug + suffix);

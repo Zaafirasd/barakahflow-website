@@ -2,14 +2,16 @@
 
 The public website is static HTML, CSS and JavaScript. The interactive tour uses sample app screenshots. No account or app build is required.
 
-- The homepage, support, privacy, terms and account deletion pages use assets/landing.css, assets/landing.js and assets/theme.js. The legacy 404 page keeps its own styles.
+- The homepage, guides, support and legal pages share assets/landing.css, assets/landing.js and assets/theme.js. The 404 page links to the current Zakat guide.
+- Edit the five public guides in `scripts/guides.mjs`. Run `node scripts/build-guides.mjs` after editing them or the support header and footer. Commit the generated HTML along with the source. The savings planner runs locally without submitting amounts.
+- Keep clean public URLs in `sitemap.xml` and linked from the homepage. Change a last-modified date only for substantive updates. Keep account pages and retired calculators out of the sitemap.
 - Keep the legal documents and their update dates in sync with the app at /privacy-policy, /terms and /delete-account. Keep both static deletion paths identical. Run node scripts/check-legal.mjs from the app checkout to compare the published pages.
 - Keep the structured FAQ in sync with the visible questions. The Zakat preview describes limited app access. Retired web calculator URLs still return 404.
 - The four edition designs, sample screenshots, original landscape and font files live in assets/. Theme preferences are local. Motion respects reduced-motion preferences.
 
 ## Development
 
-Run node scripts/preview.mjs for a local preview with clean URLs. Run node scripts/check-site.mjs to validate routes and assets. Run node scripts/test-browser.mjs for Chrome interaction and accessibility checks. The latter uses the development environment’s Playwright and axe-core installations. Set PLAYWRIGHT_RUNTIME_PACKAGE if Playwright is installed separately.
+Run `node scripts/preview.mjs` for a local preview with clean URLs. Run `node scripts/build-guides.mjs --check` to check generated guides and `node scripts/check-site.mjs` to validate routes and assets. Run `node scripts/test-browser.mjs` for Chrome interaction and accessibility checks. The latter uses the development environment’s Playwright and axe-core installations. Set PLAYWRIGHT_RUNTIME_PACKAGE if Playwright is installed separately.
 
 ## Deployment
 
