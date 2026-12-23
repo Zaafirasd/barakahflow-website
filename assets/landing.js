@@ -217,7 +217,7 @@
     const [key, heading, caption, x, y, w, h] = sequence[index];
     const shot = $('.shot');
     shot.classList.remove('marked');
-    const ready = await display(slides, key, '');
+    const ready = await display(slides, key, screens[key][3]);
     if (token !== request || !viewer.open) return;
     $('.count').textContent = (index + 1) + ' / ' + sequence.length;
     $('.spoken h2').textContent = heading;

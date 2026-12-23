@@ -55,6 +55,10 @@ for (const name of pages) {
   assert.equal(localIds.length, new Set(localIds).size, route + ': duplicate IDs');
   ids.set(route, new Set(localIds));
   for (const image of source.matchAll(/<img\b[^>]*>/g)) {
+    assert(/\balt="[^"]*"/.test(image[0]), route + ': missing alt attribute');
+    if (!image[0].includes('src="/assets/mark.png"')) {
+      assert(/\balt="[^"]+?"/.test(image[0]), route + ': missing image description');
+    }
     assert(/\bwidth="\d+"/.test(image[0]) && /\bheight="\d+"/.test(image[0]), 'Image dimensions missing');
     const themed = image[0].match(/data-themed="([^"]+)"/);
     if (themed) for (const mode of ['light', 'dark']) await stat(resolve(root, 'assets', themed[1] + '-' + mode + '.webp'));

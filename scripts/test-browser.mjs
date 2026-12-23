@@ -42,6 +42,7 @@ const test=async(width,height,theme)=>{
  await p.waitForSelector('.hero.enter');
  await p.waitForFunction(()=>!document.querySelector('.enter'));
  await shot('home');
+ assert.equal(await p.getByRole('link',{name:/^Explore (budgets|savings goals|the Barakah Card collection)/}).count(),3);
  await p.click('.replay');
  assert.ok(await p.locator('.enter').count());
  await p.emulateMedia({reducedMotion:'reduce'});
@@ -53,6 +54,7 @@ const test=async(width,height,theme)=>{
  await p.waitForTimeout(420);await shot('player');
  await p.click('.spot');
  await ready('.slides','entry');
+ assert.match(await p.locator('.slides .current').getAttribute('alt'),/35\.50/);
  await p.waitForTimeout(680);await shot('player2');
  await p.keyboard.press('ArrowRight');await ready('.slides','saved');
  await p.keyboard.press('Escape');
