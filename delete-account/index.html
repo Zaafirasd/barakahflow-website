@@ -1,296 +1,83 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Delete your BarakahFlow account | BarakahFlow</title>
-  <meta name="description" content="Request permanent deletion of your BarakahFlow account and its linked financial records from the active service.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Delete your account · BarakahFlow</title>
+  <meta name="description" content="Delete your BarakahFlow account and linked records in the app or request deletion by email.">
   <link rel="canonical" href="https://barakahflowapp.com/delete-account">
-  <meta name="robots" content="index, follow">
-  <meta property="og:site_name" content="BarakahFlow">
-  <meta name="application-name" content="BarakahFlow">
-
-  <meta name="theme-color" content="#10B981">
-  <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="/Images/favicon-64.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/Images/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --emerald: #10b981;
-      --emerald-strong: #34d399;
-      --emerald-ink: #04211a;
-      --radius: 28px;
-    }
-    
-    html[data-theme="dark"] {
-      --text: #f8fafc;
-      --text-soft: #cbd5e1;
-      --muted: #94a3b8;
-      --nav-bg: rgba(15, 23, 42, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.08);
-      --page-backdrop: linear-gradient(180deg, #0e0b23 0%, #020617 100%);
-      --surface: rgba(15, 23, 42, 0.65);
-      --surface-border: rgba(255, 255, 255, 0.06);
-      --card-bg: rgba(255, 255, 255, 0.04);
-      --card-border: rgba(255, 255, 255, 0.08);
-    }
-    
-    html[data-theme="light"] {
-      --text: #1e293b;
-      --text-soft: #475569;
-      --muted: #64748b;
-      --nav-bg: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(15, 23, 42, 0.06);
-      --page-backdrop: linear-gradient(180deg, #eeecf4 0%, #feffff 100%);
-      --surface: rgba(255, 255, 255, 0.76);
-      --surface-border: rgba(15, 23, 42, 0.04);
-      --card-bg: rgba(15, 23, 42, 0.03);
-      --card-border: rgba(15, 23, 42, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-    
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Montserrat", sans-serif;
-      color: var(--text);
-      background: var(--page-backdrop);
-      line-height: 1.6;
-    }
-    
-    a { color: var(--emerald-strong); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container {
-      width: min(800px, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 3rem 0;
-    }
-
-    .navbar {
-      padding: 1rem;
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--surface-border);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.85rem;
-      text-decoration: none !important;
-      color: inherit;
-    }
-
-    .brand img { width: auto; height: 1.9rem; }
-    .brand-name { font-weight: 800; font-size: 1.02rem; display: block; }
-    .brand-tag { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700;}
-
-    .content-box {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 3rem;
-      margin-top: 1.5rem;
-    }
-
-    h1 {
-      font-size: 2.25rem;
-      margin-top: 0;
-      margin-bottom: 1rem;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      margin-top: 2.5rem;
-      margin-bottom: 0.75rem;
-      color: var(--emerald-strong);
-      letter-spacing: -0.02em;
-    }
-
-    p { color: var(--text-soft); margin: 0 0 1rem; }
-    ul, ol { color: var(--text-soft); padding-left: 1.5rem; margin: 0 0 1rem; }
-    li { margin-bottom: 0.5rem; }
-
-    .action-panel {
-      margin: 2rem 0 2.5rem;
-      padding: 1.75rem;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      text-align: center;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.7rem;
-      min-height: 3.35rem;
-      padding: 0.95rem 2rem;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-      text-decoration: none !important;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      white-space: normal;
-      text-align: center;
-      max-width: 100%;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-    }
-
-    .button-primary {
-      background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
-      color: #ffffff !important;
-      border-color: rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 34px -18px rgba(16, 185, 129, 0.78),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36);
-    }
-
-    .email-copy {
-      margin-top: 1.25rem;
-      font-size: 0.92rem;
-      color: var(--muted);
-      word-break: break-all;
-    }
-
-    .email-link {
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: underline;
-    }
-
-    .note-box {
-      border-left: 4px solid var(--emerald);
-      padding: 0.85rem 1.25rem;
-      background: var(--card-bg);
-      border-radius: 0 14px 14px 0;
-      margin: 1.25rem 0;
-      font-size: 0.92rem;
-    }
-
-    .footer {
-      padding: 2.5rem 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .footer a {
-      color: var(--text-soft);
-      margin: 0 0.5rem;
-    }
-
-    .footer a:hover {
-      color: var(--emerald-strong);
-    }
-
-    @media (max-width: 600px) {
-      .container { padding: 1.5rem 0; }
-      .content-box { padding: 1.5rem; border-radius: 20px; }
-      h1 { font-size: 1.85rem; }
-      .action-panel { padding: 1.25rem; }
-      .button { width: 100%; min-height: 3.25rem; padding: 0.85rem 1rem; font-size: 0.95rem; }
-    }
-  </style>
+  <link rel="icon" href="/assets/mark.png">
+  <meta name="theme-color" content="#f3f7f4">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/montserrat.woff2" crossorigin>
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/landing.css">
+  <script defer src="/assets/landing.js"></script>
 </head>
-<body>
-  <nav class="navbar">
-    <div style="width: min(1200px, calc(100% - 2rem)); margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
-      <a class="brand" href="/">
-        <img src="/Images/monogram.png" alt="BarakahFlow">
-        <span>
-          <span class="brand-name">BarakahFlow</span>
-          <span class="brand-tag">Finance with Barakah</span>
-        </span>
-      </a>
-      <a href="/" style="color: var(--text); font-weight: 600; text-decoration: none;">&larr; Back to Home</a>
-    </div>
-  </nav>
-
-  <main class="container">
-    <div class="content-box">
-      <h1>Delete your BarakahFlow account</h1>
-
-      <p>This page is for requesting deletion of a BarakahFlow account and its linked financial records. If you still have the BarakahFlow app installed on your device, the fastest route is <strong>Profile &rarr; Delete Account</strong> inside the app, where you confirm deletion with your password or an emailed code. This page exists for people who have already uninstalled the app or cannot sign in.</p>
-
-      <div class="action-panel">
-        <a
-          href="mailto:barakahflowapp@gmail.com?subject=Account%20deletion%20request&body=I%20am%20requesting%20permanent%20deletion%20of%20my%20BarakahFlow%20account%20and%20linked%20records%20from%20the%20active%20service.%0A%0AI%20confirm%20that%3A%0A1.%20I%20am%20sending%20this%20request%20from%20the%20email%20address%20registered%20to%20my%20BarakahFlow%20account.%0A2.%20I%20understand%20that%20this%20deletion%20is%20permanent%2C%20irreversible%2C%20and%20removes%20all%20my%20stored%20transactions%2C%20accounts%2C%20budgets%2C%20bills%2C%20savings%20goals%2C%20holdings%2C%20and%20Zakat%20history.%0A%0AAccount%20email%3A%20"
-          class="button button-primary"
-        >
-          Email Account Deletion Request
-        </a>
-
-        <div class="email-copy">
-          Or send an email directly to: <a href="mailto:barakahflowapp@gmail.com" class="email-link">barakahflowapp@gmail.com</a>
-        </div>
+<body class="reader">
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="/" aria-label="BarakahFlow home"><img src="/assets/mark.png" width="38" height="38" alt=""><span>Barakah<b>Flow</b></span></a>
+      <nav id="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#cards">Barakah Cards</a>
+        <a href="/#zakat">Zakat</a>
+        <a href="/#faq">FAQs</a>
+      </nav>
+      <div class="tools">
+        <button class="round theme enhanced" type="button" aria-label="Switch theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button>
+        <a class="btn primary small" href="https://app.barakahflowapp.com/" data-track="app">Open app <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+        <button class="round menu enhanced" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
       </div>
-
-      <div class="note-box">
-        Email us from your registered address. Support will confirm the request through that mailbox before deleting the account. Keep passwords, sign-in codes and financial records out of your request.
-      </div>
-
-      <h2>What gets deleted</h2>
-      <p>Once verified and completed, deletion removes these records from the active service.</p>
-      <ol>
-        <li><strong>Account profile, name and email</strong></li>
-        <li><strong>Linked accounts and balances</strong></li>
-        <li><strong>Logged transactions and categories</strong></li>
-        <li><strong>Budgets, bills and savings goals</strong></li>
-        <li><strong>Gold and silver holdings</strong></li>
-        <li><strong>Investment records</strong></li>
-        <li><strong>Zakat calculation method, hawl dates and Zakat history</strong></li>
-        <li><strong>Push notification device tokens</strong></li>
-      </ol>
-
-      <h2>Data held by our service providers</h2>
-      <p>BarakahFlow&rsquo;s data is hosted with third-party infrastructure providers. Deletion removes linked records from the active database. Provider logs and any backup copies may remain. We have not verified their erasure timeline.</p>
-      <ul>
-        <li><strong>Supabase</strong>: Our database and authentication provider. Deletion removes your sign-in identity and linked financial records from the active database.</li>
-        <li><strong>Firebase Cloud Messaging (Google)</strong>: Delivers push notifications to Android devices. Device tokens are purged from our records upon deletion.</li>
-        <li><strong>Web Push</strong>: Delivers push notifications in browsers and on iPhone. Device tokens and push endpoints are purged from our records upon deletion.</li>
-        <li><strong>Vercel</strong>: Our hosting provider. Access and runtime logs are subject to separate retention policies.</li>
-      </ul>
-
-      <p>If you saved a demo Barakah Card to Google Wallet, remove the pass in Wallet. Account deletion removes your BarakahFlow progress. Google manages the separate pass object.</p>
-
-      <h2>How long it takes</h2>
-      <p>Requests are actioned within 30 days of verification, and a confirmation is sent once complete.</p>
-
-      <h2>Device copies and exports</h2>
-      <p>In-app deletion also erases this account’s local financial records on the device you use. For other devices, or after deletion by email, clear BarakahFlow site data in the browser or app storage on Android. Clearing all storage removes every account’s local work on that device. Delete downloaded recovery files separately.</p>
     </div>
+  </header>
+  <main class="wrap" id="main">
+    <a class="text-link return" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> Back to home</a>
+    <h1>Delete your account</h1>
+    <p class="lead">How to close your account, even if you no longer have the app.</p>
+
+    <div class="reading">
+      <nav class="contents" aria-label="On this page"><p class="label">On this page</p><a href="#before-you-delete">Before you delete</a>
+<a href="#if-you-can-sign-in">If you can sign in</a>
+<a href="#if-you-have-uninstalled-the-app-or-cannot-sign-in">If you have uninstalled the app or cannot sign in</a>
+<a href="#what-is-deleted">What is deleted</a>
+<a href="#what-may-remain">What may remain</a></nav>
+      <article><p>Deletion is permanent. Uninstalling the app or signing out leaves your account open.</p>
+<h2 id="before-you-delete">Before you delete</h2>
+<p>Save any records you need and check for changes that have not synced. If you saved encrypted Zakat copies in the guided calculator, open <strong>Saved history</strong> on each device, choose the copy, select <strong>Delete saved copy</strong>, then <strong>Delete permanently</strong>. Repeat for any other copies you want to remove. You may lose access to these controls after deletion.</p>
+<h2 id="if-you-can-sign-in">If you can sign in</h2>
+<ol>
+<li>Open <strong>Menu → Settings → Delete Account</strong>. Older versions may call Settings <strong>Profile</strong>.</li>
+<li>Read the warning and type <strong>DELETE</strong>. Confirm with your password or request and enter the email code, as prompted.</li>
+<li>Select <strong>Delete account</strong>. If you see a device cleanup warning, follow the instructions on that device.</li>
+</ol>
+<h2 id="if-you-have-uninstalled-the-app-or-cannot-sign-in">If you have uninstalled the app or cannot sign in</h2>
+<p><a href="mailto:barakahflowapp@gmail.com?subject=BarakahFlow%20account%20deletion%20request">Request account deletion by email</a> or write to <strong><a href="mailto:barakahflowapp@gmail.com">barakahflowapp@gmail.com</a></strong> from your registered address. You can use this message.</p>
+<blockquote>
+<p>Please delete my BarakahFlow account and its linked records. I understand that deletion is permanent.</p>
+</blockquote>
+<p>We will verify ownership through your registered mailbox. If you no longer have access to it, contact us for help. Do not include a password, verification code, financial documents or account balances. We act on email requests within 30 days of verification and send a confirmation when deletion is complete.</p>
+<h2 id="what-is-deleted">What is deleted</h2>
+<p>Completed deletion removes your account and linked records from the active service. These include your profile, linked accounts, card details and progress, transactions, categories, bills, budgets, savings goals, saved asset records, classic Zakat assessments and linked notification registrations.</p>
+<h2 id="what-may-remain">What may remain</h2>
+<p>Limited support, security or dispute records may be retained where necessary and permitted by law. Provider logs and backup copies may remain for their retention periods. See <a href="/privacy-policy#retention">retention and account deletion</a>.</p>
+<p>We cannot remotely remove downloaded files, printed reports or local records from all your devices. Private calculator copies can remain separately encrypted on your device. If you cannot reopen the calculator, clear BarakahFlow site data in that browser or the app’s storage on Android. <strong>This removes local records and unsynced work for everyone using that browser profile or app.</strong> Delete exports, cloud copies and any demo pass in Google Wallet separately.</p>
+<p><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></p>
+</article>
+    </div>
+    <a class="text-link top" href="#main">Back to top <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a>
   </main>
-
-  <footer class="footer">
-    <p>
-      <a href="/">Home</a> &middot;
-      <a href="/privacy-policy.html">Privacy Policy</a> &middot;
-      <a href="/terms.html">Terms of Service</a> &middot;
-      <a href="mailto:barakahflowapp@gmail.com">Contact</a>
-    </p>
-    <p>&copy; 2026 BarakahFlow. Built for Muslims, by Muslims.</p>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="BarakahFlow home"><img src="/assets/mark.png" width="38" height="38" alt=""><span>Barakah<b>Flow</b></span></a>
+      <nav aria-label="Footer">
+        <a href="/support">Support</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/delete-account">Delete account</a>
+      </nav>
+    </div>
+    <div class="wrap footnote"><span>© 2026 BarakahFlow</span><a href="mailto:barakahflowapp@gmail.com">barakahflowapp@gmail.com</a></div>
   </footer>
-
-  <script>
-    const root = document.documentElement;
-    const storedTheme = localStorage.getItem("barakahflow-theme");
-    root.dataset.theme = storedTheme === "light" ? "light" : "dark";
-  </script>
 </body>
 </html>

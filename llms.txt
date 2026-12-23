@@ -5,8 +5,9 @@
 - Website: https://barakahflowapp.com/
 - Web app: https://app.barakahflowapp.com/
 - Android APK: https://barakahflowapp.com/downloads/barakahflow.apk
-- Privacy: https://barakahflowapp.com/privacy-policy.html
-- Terms: https://barakahflowapp.com/terms.html
+- Privacy: https://barakahflowapp.com/privacy-policy
+- Terms: https://barakahflowapp.com/terms
+- Support: https://barakahflowapp.com/support
 - Account deletion: https://barakahflowapp.com/delete-account
 - Contact: barakahflowapp@gmail.com
 
@@ -28,7 +29,9 @@ Midnight Gold requires three accepted weekly check-ins after the first check-in.
 Pearl Platinum requires eight accepted weekly check-ins in total plus two complete financial-period reviews.
 Weekly checks are at least seven days apart. There is no streak requirement; earned editions remain available.
 The in-app card displays cash balance, not total net worth. The website's dashboard balance is illustrative; standalone card art omits balances.
-The website previews card finishes with gentle transitions. Full writing and earned-card reveals remain in the app.
+The homepage shows the Sabr lettering and a sample expense using app screenshots.
+
+The website previews the in-app Zakat calculator using example screens. Availability varies by account. Estimates are educational and the app does not process payments.
 
 ## Availability and limits
 

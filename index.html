@@ -1,11 +1,10 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BarakahFlow | Mindful Personal Finance for Muslims</title>
   <meta name="description" content="A calmer way to manage your money. Track spending, plan bills and budgets, build savings goals, and grow your Barakah Card through thoughtful check-ins. Free on web and Android.">
-  <meta name="theme-color" content="#0b1120">
   <meta name="author" content="BarakahFlow Team">
   <meta name="application-name" content="BarakahFlow">
   <meta name="robots" content="index, follow">
@@ -27,556 +26,303 @@
   <meta name="twitter:title" content="BarakahFlow | Mindful Money, Everyday Barakah">
   <meta name="twitter:description" content="A calmer way to track spending, plan your month, and save for what matters.">
   <meta name="twitter:image" content="https://barakahflowapp.com/assets/social-preview.jpg">
-  <script>try{const t=localStorage.getItem('barakahflow-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-  <link rel="preload" href="/assets/fonts/montserrat-medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/website.css">
-  <script defer src="/assets/website.js">
-</script>
-  <script defer src="/_vercel/insights/script.js">
-</script>
+  <meta name="theme-color" content="#f3f7f4">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/montserrat.woff2" crossorigin>
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/landing.css">
+  <script defer src="/assets/landing.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"BarakahFlow","alternateName":["Barakah Flow","barakaflow"],"url":"https://barakahflowapp.com/"},{"@type":"Organization","name":"BarakahFlow","url":"https://barakahflowapp.com/","logo":"https://barakahflowapp.com/Images/icon-512.png"},{"@type":"SoftwareApplication","name":"BarakahFlow","operatingSystem":"Web, Android","applicationCategory":"FinanceApplication","url":"https://app.barakahflowapp.com/","description":"Personal finance for Muslims: manual spending records, account balances, category budgets, recurring bills, savings goals and Barakah Cards with guided check-ins.","featureList":["Barakah Card collection with earned editions","Guided financial check-ins","Quick Spend and manual transactions","Multi-account balances","Category budgets","Recurring bills","Savings goals","Multiple currencies","Light and dark themes"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is BarakahFlow free?","acceptedAnswer":{"@type":"Answer","text":"Yes. BarakahFlow is free to use, with no subscription and no ads."}},{"@type":"Question","name":"Is a Barakah Card a payment card?","acceptedAnswer":{"@type":"Answer","text":"No. It is a visual part of your financial dashboard and a way to recognise your check-ins. It is not a bank account, payment card, credit product or financial reward."}},{"@type":"Question","name":"Do I need to connect my bank?","acceptedAnswer":{"@type":"Answer","text":"No. Add your accounts and balances yourself, then record income and expenses manually. BarakahFlow does not automatically import bank transactions."}},{"@type":"Question","name":"How do I unlock the card editions?","acceptedAnswer":{"@type":"Answer","text":"Essential is your starting card. One accepted first check-in unlocks Emerald. Three accepted weekly check-ins after your first unlock Midnight Gold. Eight accepted weekly check-ins in total and two complete financial-period reviews unlock Pearl Platinum. Weekly checks are at least seven days apart. There is no streak to maintain and earned editions stay yours."}},{"@type":"Question","name":"Where can I use BarakahFlow?","acceptedAnswer":{"@type":"Answer","text":"Open BarakahFlow in your browser or download the Android APK. On iPhone, open the web app in Safari and use Share, then Add to Home Screen."}},{"@type":"Question","name":"How is my data handled?","acceptedAnswer":{"@type":"Answer","text":"Your account data is protected with per-user access controls. BarakahFlow does not sell your data or show ads. The website uses technical analytics and anonymous visit and launch counters. Read the privacy policy for data storage, administrative access and deletion details."}}]}]}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "BarakahFlow",
+      "alternateName": [
+        "Barakah Flow",
+        "barakaflow"
+      ],
+      "url": "https://barakahflowapp.com/"
+    },
+    {
+      "@type": "Organization",
+      "name": "BarakahFlow",
+      "url": "https://barakahflowapp.com/",
+      "logo": "https://barakahflowapp.com/Images/icon-512.png"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "BarakahFlow",
+      "operatingSystem": "Web, Android",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://app.barakahflowapp.com/",
+      "description": "Personal finance for Muslims: manual spending records, account balances, category budgets, recurring bills, savings goals and Barakah Cards with guided check-ins.",
+      "featureList": [
+        "Barakah Card collection with earned editions",
+        "Guided financial check-ins",
+        "Quick Spend and manual transactions",
+        "Multi-account balances",
+        "Category budgets",
+        "Recurring bills",
+        "Savings goals",
+        "Multiple currencies",
+        "Light and dark themes"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is BarakahFlow free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can use BarakahFlow for free, with no subscription or ads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to connect a bank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Add your starting balances and record income, expenses and transfers yourself. BarakahFlow doesn’t import transactions, move money or pay your bills."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I unlock Barakah Cards?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with Essential. Your first accepted check-in unlocks Emerald, then three accepted weekly check-ins unlock Midnight Gold. Eight accepted weekly check-ins in total and two full financial-period reviews unlock Pearl Platinum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I pay Zakat through the app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Where available, the calculator helps you estimate Zakat using your own figures and chosen method. You arrange payment separately. A projection for a future date is different from an estimate due today."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my information stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your account stores synced records. Some data also stays on your device, including pending changes and any private calculator copies you save. See the Privacy Policy for what’s collected, how it’s used and how to delete your account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it on my phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the web app on your phone or download the Android APK. On iPhone, open the app in Safari, tap Share and choose Add to Home Screen."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
-<noscript>
-<style>[data-theme-toggle],.edition-picker,.feature-tabs{display:none}.feature-panel[hidden]{display:block!important}.feature-panel{margin-bottom:2rem}</style>
-</noscript>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24">
-<path d="M5 12h14m-6-6 6 6-6 6"/>
-</symbol>
-    <symbol id="i-check" viewBox="0 0 24 24">
-<path d="m5 12 4 4L19 6"/>
-</symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24">
-<path d="M20 8V5H5a2 2 0 0 1 0-4h14v4M5 5a2 2 0 0 0-2 2v13h18V8H5Zm16 4h-5v4h5"/>
-</symbol>
-    <symbol id="i-ring" viewBox="0 0 24 24">
-<path d="M21 12a9 9 0 1 1-9-9v9Zm-5-9a9 9 0 0 1 5 5h-5Z"/>
-</symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24">
-<rect x="3" y="5" width="18" height="16" rx="3"/>
-<path d="M7 2v6m10-6v6M3 11h18m-13 5h3"/>
-</symbol>
-    <symbol id="i-goal" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="9"/>
-<circle cx="12" cy="12" r="5"/>
-<path d="m12 12 8-8"/>
-</symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24">
-<path d="M12 5v14M5 12h14"/>
-</symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24">
-<path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Z"/>
-<path d="m8 12 3 3 5-6"/>
-</symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="4"/>
-<path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>
-</symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24">
-<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
-</symbol>
-    <symbol id="i-download" viewBox="0 0 24 24">
-<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
-</symbol>
-  </defs>
-</svg>
-  <header class="site-header">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="/" aria-label="BarakahFlow home">
-<img src="/Images/monogram.png" width="38" height="38" alt="">
-<span>Barakah<span class="brand-flow">Flow</span>
-</span>
-</a>
-      <div class="nav-links">
-<a href="#cards">The cards</a>
-<a href="#features">The app</a>
-<a href="#questions">FAQs</a>
-</div>
-      <div class="nav-actions">
-<button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
-<svg class="icon theme-sun">
-<use href="#i-sun"/>
-</svg>
-<svg class="icon theme-moon">
-<use href="#i-moon"/>
-</svg>
-</button>
-<a class="button button-small" href="https://app.barakahflowapp.com" data-track="launch">Open app <svg class="icon">
-<use href="#i-arrow"/>
-</svg>
-</a>
-</div>
-    </nav>
+<body class="landing">
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="/" aria-label="BarakahFlow home"><img src="/assets/mark.png" width="38" height="38" alt=""><span>Barakah<b>Flow</b></span></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#cards">Barakah Cards</a>
+        <a href="#zakat">Zakat</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <div class="tools">
+        <button class="round theme enhanced" type="button" aria-label="Switch theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button>
+        <a class="btn primary small" href="https://app.barakahflowapp.com/" data-track="app">Open app <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+        <button class="round menu enhanced" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+    </div>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-<p class="eyebrow hero-enter">YOUR MONEY, WITH INTENTION.</p>
-<h1 id="hero-title" class="hero-enter">Mindful money.<br>Everyday<br>
-<span>barakah.</span>
-</h1>
-<p class="hero-description hero-enter">Your spending, your plans, your next small step. Bring them together in a calmer money routine, built with Muslims in mind.</p>
-<div class="hero-actions hero-enter">
-<a class="button" href="https://app.barakahflowapp.com" data-track="launch">Open the free app <svg class="icon">
-<use href="#i-arrow"/>
-</svg>
-</a>
-<a class="text-link" href="#cards">Meet the cards <span aria-hidden="true">↘</span>
-</a>
-</div>
-<p class="hero-note hero-enter">Free to use <span aria-hidden="true">·</span> No ads <span aria-hidden="true">·</span> No bank connection needed</p>
-</div>
-      <figure class="hero-product hero-artwork hero-enter" aria-label="The Barakah Card collection">
-<div class="product-glow" aria-hidden="true"></div>
-<div class="card-stack">
-<img class="stack-card stack-back" src="/assets/cards/midnight-gold-hero.webp" srcset="/assets/cards/midnight-gold.webp 900w, /assets/cards/midnight-gold-hero.webp 1400w" sizes="(max-width:600px) 78vw, (max-width:900px) 400px, 440px" width="1400" height="883" fetchpriority="high" alt="Midnight Gold Barakah Card, with fine botanical engraving and the Arabic reminder Shukr, gratitude.">
-<img class="stack-card stack-front" src="/assets/cards/emerald-hero.webp" srcset="/assets/cards/emerald.webp 900w, /assets/cards/emerald-hero.webp 1400w" sizes="(max-width:600px) 84vw, (max-width:900px) 430px, 480px" width="1400" height="883" fetchpriority="high" alt="Emerald Barakah Card, with emerald satin and the Arabic reminder Sabr, patience.">
-</div>
-<figcaption>Emerald &amp; Midnight Gold · in-app card designs</figcaption>
-</figure>
-    </section>
-    <div class="platform-strip wrap" aria-label="Available platforms and features">
-<p>One routine.<br>
-<strong>Wherever life takes you.</strong>
-</p>
-<span>Web browser</span>
-<span>Android</span>
-<span>iPhone via Safari</span>
-<span>Light &amp; dark themes</span>
-</div>
-
-    <section id="cards" class="cards-section section" aria-labelledby="cards-title">
-<div class="wrap">
-      <div class="section-intro reveal">
-<p class="eyebrow">THE BARAKAH COLLECTION</p>
-<h2 id="cards-title">Small steps.<br>
-<span>A card that grows with you.</span>
-</h2>
-<p>An in-app card that displays your cash balance and recognises your financial check-ins. Start with Essential. Thoughtful habits open the next chapter.</p>
-</div>
-      <div class="card-explorer">
-<div class="collection-stage reveal">
-<span class="edition-index" aria-hidden="true">01 <span>/ 04</span>
-</span>
-<div class="card-art-frame">
-<img id="edition-art" src="/assets/cards/essential-dark.webp" width="900" height="567" loading="lazy" decoding="async" alt="Essential Barakah Card, with the Arabic reminder Yusr, ease.">
-</div>
-<p class="art-caption">The Barakah Card collection · artwork preview</p>
-<div class="edition-picker" role="group" aria-label="Preview a card edition">
-<button type="button" data-edition="0" aria-pressed="true" aria-controls="edition-details">
-<span class="swatch swatch-essential">
-</span>
-<span>Essential</span>
-</button>
-<button type="button" data-edition="1" aria-pressed="false" aria-controls="edition-details">
-<span class="swatch swatch-emerald">
-</span>
-<span>Emerald</span>
-</button>
-<button type="button" data-edition="2" aria-pressed="false" aria-controls="edition-details">
-<span class="swatch swatch-midnight">
-</span>
-<span>Midnight Gold</span>
-</button>
-<button type="button" data-edition="3" aria-pressed="false" aria-controls="edition-details">
-<span class="swatch swatch-pearl">
-</span>
-<span>Pearl Platinum</span>
-</button>
-</div>
-</div>
-<div id="edition-details" class="edition-details reveal" aria-live="polite" aria-atomic="true">
-<p class="eyebrow" id="edition-material">YOUR STARTING POINT</p>
-<h3 id="edition-name">Essential</h3>
-<p class="edition-message" id="edition-message">A hopeful beginning.</p>
-<p id="edition-description">A difficult season does not erase your progress. Begin with one small, intentional step.</p>
-<div class="unlock-rule">
-<svg class="icon">
-<use href="#i-check"/>
-</svg>
-<div>
-<strong>How it becomes yours</strong>
-<p id="edition-requirement">Your starting card when you create your account. It follows your light or dark theme.</p>
-</div>
-</div>
-<p class="collection-note">No streak to protect. No race to finish.<br>Your earned editions stay yours.</p>
-</div>
-</div>
-      <div class="card-footnote reveal">
-<svg class="icon">
-<use href="#i-ring"/>
-</svg>
-<p>
-<strong>A reflection of your routine.</strong> Not a payment card, bank account, or financial reward. Weekly check-ins are at least seven days apart.</p>
-</div>
+  <section class="hero" aria-labelledby="intro">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 id="intro">Mindful money.<br><em>Everyday barakah.</em></h1>
+      <p>Personal finance for Muslims. Track spending, plan bills <br>and save for goals like Umrah.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://app.barakahflowapp.com/" data-track="app">Get started free <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        <a class="btn secondary" href="#features" id="watch"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-play" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path><circle cx="12" cy="12" r="10"></circle></svg> Take a tour</a>
+      </div>
     </div>
-</section>
+    <div class="showcase">
+      <div class="assembly">
+        <a class="wing left" href="#features" data-go="budget" aria-label="Explore budgets. Sample budget with AED 2,911.85 remaining.">
+          <img width="501" height="519" data-themed="budget-tile" src="/assets/budget-tile-light.webp" alt="">
+        </a>
+        <a class="wing right" href="#features" data-go="savings" aria-label="Explore savings goals. Sample savings of AED 6,100.">
+          <img width="501" height="519" data-themed="save-tile" src="/assets/save-tile-light.webp" alt="">
+        </a>
+        <a href="#cards" class="hero-card" aria-label="Explore the Barakah Card collection. Emerald edition, Sabr, patience. Sample cash balance AED 12,480.60.">
+          <img fetchpriority="high" width="1032" height="651" src="/assets/emerald-face.webp" alt="">
+          <span class="writing"><svg viewBox="0 -1124 1247 1758" aria-hidden="true" lang="ar" data-word="" style="width: 13.0935cqw; height: 18.459cqw; --seal-delay: 1100ms;"><title>صَبْر</title><defs><mask id="_r_1_-ink-0" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="476.87" y="-335" width="757.85" height="478.71" style="mask-type: alpha;"><g><g><path data-pen-stroke="" data-delay="22" data-duration="125" d="M1149 -210C1139.83 -215.83 1119 -245 1094 -245C1069 -245 1031.5 -226.67 999 -210C966.5 -193.33 926.5 -168.33 899 -145C871.5 -121.67 824 -78.33 834 -70C844 -61.67 918.17 -90 959 -95C999.83 -100 1047.33 -92.5 1079 -100C1110.67 -107.5 1137.33 -121.67 1149 -140C1160.67 -158.33 1149 -198.33 1149 -210" fill="none" stroke="white" stroke-width="146.77" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 22ms; --duration: 125ms;"></path><path data-pen-tip="" data-delay="0" data-duration="147" d="M1149 -210C1139.83 -215.83 1119 -245 1094 -245C1069 -245 1031.5 -226.67 999 -210C966.5 -193.33 926.5 -168.33 899 -145C871.5 -121.67 824 -78.33 834 -70C844 -61.67 918.17 -90 959 -95C999.83 -100 1047.33 -92.5 1079 -100C1110.67 -107.5 1137.33 -121.67 1149 -140C1160.67 -158.33 1149 -198.33 1149 -210" fill="none" stroke="white" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 0ms; --duration: 147ms;"></path></g></g><g><g><path data-pen-stroke="" data-delay="221" data-duration="100" d="M1129 -110C1107.33 -103.33 1045.67 -79.17 999 -70C952.33 -60.83 884.83 -50 849 -55C813.17 -60 801.5 -92.5 784 -100C766.5 -107.5 755.67 -107.5 744 -100C732.33 -92.5 726.5 -66.67 714 -55C701.5 -43.33 684 -22.5 669 -30C654 -37.5 635.67 -96.67 624 -100C612.33 -103.33 611.5 -59.17 599 -50C586.5 -40.83 557.33 -45.83 549 -45" fill="none" stroke="white" stroke-width="275.06" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 221ms; --duration: 100ms;"></path><path data-pen-tip="" data-delay="187" data-duration="134" d="M1129 -110C1107.33 -103.33 1045.67 -79.17 999 -70C952.33 -60.83 884.83 -50 849 -55C813.17 -60 801.5 -92.5 784 -100C766.5 -107.5 755.67 -107.5 744 -100C732.33 -92.5 726.5 -66.67 714 -55C701.5 -43.33 684 -22.5 669 -30C654 -37.5 635.67 -96.67 624 -100C612.33 -103.33 611.5 -59.17 599 -50C586.5 -40.83 557.33 -45.83 549 -45" fill="none" stroke="white" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 187ms; --duration: 134ms;"></path></g></g></mask><mask id="_r_1_-ink-1" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="215" y="-359.31" width="410.55999999999995" height="409.31" style="mask-type: alpha;"><g><g><path data-pen-stroke="" data-delay="389" data-duration="84" d="M536 -285C531.83 -269.17 513.5 -224.17 511 -190C508.5 -155.83 516 -103.33 521 -80C526 -56.67 551.83 -53.33 541 -50C530.17 -46.67 479.33 -48.33 456 -60C432.67 -71.67 415.17 -120.83 401 -120C386.83 -119.17 384.33 -67.5 371 -55C357.67 -42.5 334.33 -46.67 321 -45C307.67 -43.33 296 -45 291 -45" fill="none" stroke="white" stroke-width="309.39" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 389ms; --duration: 84ms;"></path><path data-pen-tip="" data-delay="361" data-duration="112" d="M536 -285C531.83 -269.17 513.5 -224.17 511 -190C508.5 -155.83 516 -103.33 521 -80C526 -56.67 551.83 -53.33 541 -50C530.17 -46.67 479.33 -48.33 456 -60C432.67 -71.67 415.17 -120.83 401 -120C386.83 -119.17 384.33 -67.5 371 -55C357.67 -42.5 334.33 -46.67 321 -45C307.67 -43.33 296 -45 291 -45" fill="none" stroke="white" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 361ms; --duration: 112ms;"></path></g></g></mask><mask id="_r_1_-ink-2" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-133.2" y="-292.84000000000003" width="513.14" height="543.4" style="mask-type: alpha;"><g><g><path data-pen-stroke="" data-delay="531" data-duration="109" d="M285 -230C285.83 -215 287.5 -168.33 290 -140C292.5 -111.67 305 -91.67 300 -60C295 -28.33 283.33 15 260 50C236.67 85 198.33 128.33 160 150C121.67 171.67 68.33 175 30 180C-8.33 185 -53.33 180 -70 180" fill="none" stroke="white" stroke-width="117.09" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 531ms; --duration: 109ms;"></path><path data-pen-tip="" data-delay="513" data-duration="127" d="M285 -230C285.83 -215 287.5 -168.33 290 -140C292.5 -111.67 305 -91.67 300 -60C295 -28.33 283.33 15 260 50C236.67 85 198.33 128.33 160 150C121.67 171.67 68.33 175 30 180C-8.33 185 -53.33 180 -70 180" fill="none" stroke="white" stroke-width="44.4942" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 513ms; --duration: 127ms;"></path></g></g></mask><mask id="_r_1_-ink-3" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="306.88" y="74.75" width="231.41000000000003" height="228.52" style="mask-type: alpha;"><g><g><path data-pen-stroke="" data-delay="700" data-duration="140" d="M487.74 171.58C486.84 171.84 484.12 172.54 482.31 173.16C480.5 173.78 478.69 174.57 476.88 175.3C475.07 176.04 473.26 176.79 471.45 177.58C469.64 178.36 467.83 179.17 466.02 180C464.21 180.83 462.4 181.68 460.59 182.55C458.78 183.42 456.97 184.31 455.16 185.22C453.35 186.13 451.54 187.06 449.73 188.01C447.92 188.96 446.11 189.97 444.3 190.91C442.49 191.86 440.68 193.42 438.87 193.67C437.06 193.91 435.25 193.13 433.44 192.41C431.63 191.68 429.82 190.31 428.01 189.3C426.2 188.3 424.39 187.32 422.58 186.36C420.77 185.4 418.96 184.39 417.15 183.54C415.34 182.69 413.53 181.67 411.72 181.27C409.91 180.87 408.1 180.79 406.29 181.16C404.48 181.53 402.67 182.7 400.86 183.48C399.05 184.26 397.24 185.04 395.43 185.83C393.62 186.62 391.81 187.41 390 188.2C388.19 188.99 386.38 189.79 384.57 190.59C382.76 191.38 380.95 192.18 379.14 192.98C377.33 193.78 375.52 194.59 373.71 195.39C371.9 196.2 370.09 197 368.28 197.81C366.47 198.62 364.66 199.5 362.85 200.24C361.04 200.98 358.32 201.91 357.42 202.25" fill="none" stroke="white" stroke-width="131.15" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 700ms; --duration: 140ms;"></path><path data-pen-tip="" data-delay="680" data-duration="160" d="M487.74 171.58C486.84 171.84 484.12 172.54 482.31 173.16C480.5 173.78 478.69 174.57 476.88 175.3C475.07 176.04 473.26 176.79 471.45 177.58C469.64 178.36 467.83 179.17 466.02 180C464.21 180.83 462.4 181.68 460.59 182.55C458.78 183.42 456.97 184.31 455.16 185.22C453.35 186.13 451.54 187.06 449.73 188.01C447.92 188.96 446.11 189.97 444.3 190.91C442.49 191.86 440.68 193.42 438.87 193.67C437.06 193.91 435.25 193.13 433.44 192.41C431.63 191.68 429.82 190.31 428.01 189.3C426.2 188.3 424.39 187.32 422.58 186.36C420.77 185.4 418.96 184.39 417.15 183.54C415.34 182.69 413.53 181.67 411.72 181.27C409.91 180.87 408.1 180.79 406.29 181.16C404.48 181.53 402.67 182.7 400.86 183.48C399.05 184.26 397.24 185.04 395.43 185.83C393.62 186.62 391.81 187.41 390 188.2C388.19 188.99 386.38 189.79 384.57 190.59C382.76 191.38 380.95 192.18 379.14 192.98C377.33 193.78 375.52 194.59 373.71 195.39C371.9 196.2 370.09 197 368.28 197.81C366.47 198.62 364.66 199.5 362.85 200.24C361.04 200.98 358.32 201.91 357.42 202.25" fill="none" stroke="white" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 680ms; --duration: 160ms;"></path></g></g></mask><mask id="_r_1_-ink-4" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="664" y="-1076.62" width="345.53" height="287.18999999999994" style="mask-type: alpha;"><g><g><path data-pen-stroke="" data-delay="892" data-duration="65" d="M958.52 -1018.77C956.83 -1016.09 951.75 -1007.2 948.37 -1002.71C944.99 -998.22 941.61 -994.79 938.22 -991.83C934.84 -988.87 931.46 -987.11 928.08 -984.95C924.7 -982.78 921.31 -980.86 917.93 -978.83C914.55 -976.8 911.17 -974.78 907.79 -972.75C904.41 -970.73 901.02 -968.7 897.64 -966.68C894.26 -964.65 890.88 -962.63 887.5 -960.6C884.11 -958.58 880.73 -956.55 877.35 -954.53C873.97 -952.5 870.59 -950.48 867.2 -948.45C863.82 -946.43 860.44 -944.4 857.06 -942.38C853.68 -940.35 850.29 -938.33 846.91 -936.3C843.53 -934.28 840.15 -932.25 836.77 -930.23C833.38 -928.2 830 -926.18 826.62 -924.15C823.24 -922.13 819.86 -920.1 816.47 -918.08C813.09 -916.05 809.71 -914.03 806.33 -912C802.95 -909.98 799.56 -907.95 796.18 -905.93C792.8 -903.9 789.42 -901.88 786.04 -899.85C782.65 -897.83 779.27 -895.8 775.89 -893.78C772.51 -891.75 769.13 -889.73 765.74 -887.7C762.36 -885.68 758.98 -883.65 755.6 -881.63C752.22 -879.6 748.83 -877.58 745.45 -875.55C742.07 -873.53 738.69 -871.57 735.31 -869.48C731.92 -867.38 728.54 -864.76 725.16 -862.98C721.78 -861.2 716.71 -859.5 715.01 -858.8" fill="none" stroke="white" stroke-width="61.17" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 892ms; --duration: 65ms;"></path><path data-pen-tip="" data-delay="880" data-duration="77" d="M958.52 -1018.77C956.83 -1016.09 951.75 -1007.2 948.37 -1002.71C944.99 -998.22 941.61 -994.79 938.22 -991.83C934.84 -988.87 931.46 -987.11 928.08 -984.95C924.7 -982.78 921.31 -980.86 917.93 -978.83C914.55 -976.8 911.17 -974.78 907.79 -972.75C904.41 -970.73 901.02 -968.7 897.64 -966.68C894.26 -964.65 890.88 -962.63 887.5 -960.6C884.11 -958.58 880.73 -956.55 877.35 -954.53C873.97 -952.5 870.59 -950.48 867.2 -948.45C863.82 -946.43 860.44 -944.4 857.06 -942.38C853.68 -940.35 850.29 -938.33 846.91 -936.3C843.53 -934.28 840.15 -932.25 836.77 -930.23C833.38 -928.2 830 -926.18 826.62 -924.15C823.24 -922.13 819.86 -920.1 816.47 -918.08C813.09 -916.05 809.71 -914.03 806.33 -912C802.95 -909.98 799.56 -907.95 796.18 -905.93C792.8 -903.9 789.42 -901.88 786.04 -899.85C782.65 -897.83 779.27 -895.8 775.89 -893.78C772.51 -891.75 769.13 -889.73 765.74 -887.7C762.36 -885.68 758.98 -883.65 755.6 -881.63C752.22 -879.6 748.83 -877.58 745.45 -875.55C742.07 -873.53 738.69 -871.57 735.31 -869.48C731.92 -867.38 728.54 -864.76 725.16 -862.98C721.78 -861.2 716.71 -859.5 715.01 -858.8" fill="none" stroke="white" stroke-width="23.244600000000002" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 880ms; --duration: 77ms;"></path></g></g></mask><mask id="_r_1_-ink-5" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="269.63" y="-1078.04" width="265.6" height="289.4699999999999" style="mask-type: alpha;"><g><g><path data-pen-stroke="" data-delay="1010" data-duration="90" d="M446 -990C437.67 -991.67 411.83 -1003.33 396 -1000C380.17 -996.67 360.17 -985 351 -970C341.83 -955 336 -925.83 341 -910C346 -894.17 364.33 -880.83 381 -875C397.67 -869.17 426.83 -868.33 441 -875C455.17 -881.67 463.5 -901.67 466 -915C468.5 -928.33 463.5 -943.33 456 -955C448.5 -966.67 426.83 -980 421 -985" fill="none" stroke="white" stroke-width="85.24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 1010ms; --duration: 90ms;"></path><path data-pen-tip="" data-delay="997" data-duration="103" d="M446 -990C437.67 -991.67 411.83 -1003.33 396 -1000C380.17 -996.67 360.17 -985 351 -970C341.83 -955 336 -925.83 341 -910C346 -894.17 364.33 -880.83 381 -875C397.67 -869.17 426.83 -868.33 441 -875C455.17 -881.67 463.5 -901.67 466 -915C468.5 -928.33 463.5 -943.33 456 -955C448.5 -966.67 426.83 -980 421 -985" fill="none" stroke="white" stroke-width="32.3912" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--delay: 997ms; --duration: 103ms;"></path></g></g></mask></defs><g data-glyph-group=""><g mask="url(#_r_1_-ink-0)" data-ink-group="rasm"><path d="M1072 -285Q1101 -285 1146 -252Q1190 -220 1184 -186Q1178 -154 1152 -106Q1126 -59 1115 -51Q1024 16 875 16Q846 16 818 12Q790 8 764 1Q756 12 737 83Q734 98 717 92Q702 86 703 70Q706 52 712 31Q718 10 728 -13Q676 -35 646 -71Q636 -84 629 -84Q623 -84 617 -70Q589 0 549 0Q544 0 538 -11Q522 -49 529 -67Q537 -87 549 -90Q601 -102 636 -167Q643 -180 657 -180Q672 -180 681 -165Q713 -115 787 -93Q831 -141 871 -177Q994 -284 1072 -285ZM1116 -133Q1059 -185 988 -179Q960 -176 904 -140Q876 -122 857 -108Q838 -94 828 -83Q886 -74 990 -86Q1095 -98 1115 -123Q1121 -128 1116 -133Z" fill="currentColor" fill-rule="nonzero"></path></g><g mask="url(#_r_1_-ink-1)" data-ink-group="rasm"><path d="M459 -309Q469 -307 470 -293Q471 -286 473.5 -265.5Q476 -245 480 -212Q487 -147 502 -122Q517 -96 549 -90Q582 -84 574 -52Q562 0 550 0Q486 0 465 -60Q460 -76 455.5 -96.5Q451 -117 449 -143Q447 -169 445.5 -184Q444 -199 444 -201Q444 -203 443 -202.5Q442 -202 440 -198Q407 -116 315 -113Q275 -112 267 -152Q261 -186 273 -201Q285 -216 297 -208Q308 -200 314 -200Q376 -194 405 -220Q424 -235 446 -300Q449 -311 459 -309Z" fill="currentColor" fill-rule="nonzero"></path></g><g mask="url(#_r_1_-ink-2)" data-ink-group="rasm"><path d="M-75 148Q-82 144 -83 139Q-84 135 -80 131Q-77 128 -70 130Q26 158 101 129Q230 78 288 -26Q289 -28 289.5 -29Q290 -30 290 -31Q290 -68 239 -131Q237 -135 238 -137L267 -239Q271 -253 294 -216Q322 -172 329 -109Q333 -79 320 -15Q307 48 243 121Q180 193 124 199Q23 210 -75 148Z" fill="currentColor" fill-rule="nonzero"></path></g><g mask="url(#_r_1_-ink-3)" data-ink-group="nuqat"><path d="M407 127Q409 124 415 125Q455 139 486 167Q490 171 487 175L440 251Q437 256 430 250Q426 247 409 236Q392 225 360 206Q355 203 358 200Z" fill="currentColor" fill-rule="nonzero"></path></g><g mask="url(#_r_1_-ink-4)" data-ink-group="harakat"><path d="M940 -1021Q965 -1036 958 -1011L948 -979Q945 -966 926 -955L732 -843Q723 -838 718 -840Q714 -843 714 -852L714 -869Q714 -877 732 -892Z" fill="currentColor" fill-rule="nonzero"></path></g><g mask="url(#_r_1_-ink-5)" data-ink-group="harakat"><path d="M338 -984Q378 -1057 441 -1009Q482 -977 485 -934Q488 -880 452 -854Q425 -836 387 -839Q307 -845 322 -939Q324 -952 328.5 -963Q333 -974 338 -984ZM444 -909Q473 -917 443 -947Q421 -969 390 -969Q353 -970 351 -937Q351 -915 367 -909Q402 -897 444 -909Z" fill="currentColor" fill-rule="nonzero"></path></g></g></svg></span>
+        </a>
+      </div>
+      <button class="replay enhanced" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg> Replay intro</button>
+    </div>
+  </section>
 
-    <section id="features" class="features-section section wrap" aria-labelledby="features-title">
-      <div class="section-intro reveal">
-<p class="eyebrow">YOUR EVERYDAY, BROUGHT TOGETHER</p>
-<h2 id="features-title">Less mental juggling.<br>
-<span>More room for what matters.</span>
-</h2>
-<p>A clear Summary, quick manual records, and practical tools to help you plan the money you have.</p>
-</div>
-      <div class="feature-layout">
-<div class="feature-story reveal">
-<div class="feature-tabs" role="tablist" aria-label="Explore the app">
-<button type="button" role="tab" id="tab-summary" aria-selected="true" aria-controls="panel-summary" tabindex="0">Summary</button>
-<button type="button" role="tab" id="tab-spend" aria-selected="false" aria-controls="panel-spend" tabindex="-1">Track</button>
-<button type="button" role="tab" id="tab-plan" aria-selected="false" aria-controls="panel-plan" tabindex="-1">Plan</button>
-<button type="button" role="tab" id="tab-save" aria-selected="false" aria-controls="panel-save" tabindex="-1">Save</button>
-</div>
-      <div class="feature-panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" tabindex="0">
-<span class="feature-number">01 / YOUR SUMMARY</span>
-<h3>A clear picture.<br>A calmer place to start.</h3>
-<p>Your Barakah Card brings your cash balance into focus. See your accounts and monthly budget together, then follow through on bills and savings.</p>
-<ul class="check-list"><li>A cash balance across your included accounts</li><li>Monthly spending and budget progress</li><li>Upcoming bills and savings in the same dashboard</li></ul>
-</div>
-<div class="feature-panel" id="panel-spend" role="tabpanel" aria-labelledby="tab-spend" tabindex="0" hidden>
-<span class="feature-number">02 / SPENDING</span>
-<h3>Catch the little things.<br>See the bigger picture.</h3>
-<p>Open Quick Spend from your dashboard. Enter the amount, choose a category and account, and record the expense. Use the full form when you need a date or a note.</p>
-<ul class="check-list">
-<li>Income and expenses you record yourself</li>
-<li>Searchable, categorised transaction history</li>
-<li>Giving and family support alongside everyday spending</li>
-</ul>
-</div>
-      <div class="feature-panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" tabindex="0" hidden>
-<span class="feature-number">03 / PLANNING</span>
-<h3>A plan for your month.<br>A place for your bills.</h3>
-<p>Set category budgets around your financial month. See what you have spent and what remains. Keep recurring bills together, then record payment and move to the next due date.</p>
-<ul class="check-list">
-<li>Category limits and visual budget progress</li>
-<li>A financial month that fits your pay cycle</li>
-<li>Recurring bills with upcoming due dates</li>
-</ul>
-</div>
-      <div class="feature-panel" id="panel-save" role="tabpanel" aria-labelledby="tab-save" tabindex="0" hidden>
-<span class="feature-number">04 / SAVING</span>
-<h3>Give your intention<br>somewhere to grow.</h3>
-<p>Put a name, target and date to what you are saving for. Record contributions and follow your progress, whether it is an emergency cushion, education, Hajj or Umrah.</p>
-<ul class="check-list">
-<li>Goal targets and progress at a glance</li>
-<li>Recorded contributions and withdrawals</li>
-<li>Optional links to your own savings accounts</li>
-</ul>
-</div>
-<a class="text-link" href="https://app.barakahflowapp.com" data-track="launch">Make it part of your day <svg class="icon">
-<use href="#i-arrow"/>
-</svg>
-</a>
-</div>
-      <div class="feature-preview reveal" aria-label="App feature previews with illustrative records">
-<div data-preview="summary" class="summary-preview">
-<div class="app-window">
-<div class="app-topline">
-<span class="app-wordmark">BarakahFlow</span>
-<span class="preview-label">IN THE APP</span>
-</div>
-<div class="summary-heading">
-<div>
-<span>Assalamu Alaikum</span>
-<p>Summary</p>
-<small>YOUR MONEY, AT A GLANCE</small>
-</div>
-<span class="preview-plus" aria-hidden="true">
-<svg class="icon">
-<use href="#i-plus"/>
-</svg>
-</span>
-</div>
-<img class="dashboard-card" src="/assets/cards/emerald-balance.webp" width="900" height="567" fetchpriority="high" alt="Emerald Barakah Card with engraved botanical details, the Arabic reminder Sabr, and a cash balance of AED 18,450.">
-<div class="app-card-link">Your Barakah Card <span aria-hidden="true">↗</span>
-</div>
-<div class="app-widget balance-widget">
-<span class="widget-icon">
-<svg class="icon">
-<use href="#i-wallet"/>
-</svg>
-</span>
-<div>
-<span class="widget-label">BALANCES</span>
-<p>3 accounts <span>· AED 18,450.00</span>
-</p>
-</div>
-<span class="widget-chevron" aria-hidden="true">⌄</span>
-</div>
-<div class="app-widget budget-widget">
-<div>
-<span class="widget-label">MONTHLY BUDGET</span>
-<p class="widget-amount">AED 2,400<span>out of AED 6,000</span>
-</p>
-<span class="mini-badge">AED 3,600 left</span>
-</div>
-<div class="budget-ring">
-<span>40<small>%</small>
-</span>
-</div>
-</div>
-<div class="app-bottom">
-<span class="active">Summary</span>
-<span>Transactions</span>
-<span>Budget</span>
-<span>More</span>
-</div>
-</div>
-<p class="preview-disclaimer">Summary preview · illustrative balances</p>
-</div>
-<div data-preview="spend" class="preview-sheet" hidden>
-<div class="sheet-handle" aria-hidden="true">
-</div>
-<span class="widget-label">QUICK SPEND</span>
-<p class="spend-amount">
-<span>AED</span> 35</p>
-<p class="preview-hint">The little things count, too.</p>
-<div class="category-options">
-<span class="selected">Dining</span>
-<span>Groceries</span>
-<span>Transport</span>
-<span>Sadaqah</span>
-</div>
-<div class="preview-account">
-<svg class="icon">
-<use href="#i-wallet"/>
-</svg>
-<span>Cash account</span>
-<strong>AED</strong>
-</div>
-<div class="preview-save">
-<svg class="icon">
-<use href="#i-check"/>
-</svg> Record expense</div>
-<p class="preview-disclaimer">Quick Spend preview · illustrative record</p>
-</div>
-      <div data-preview="plan" class="preview-plan" hidden>
-<span class="widget-label">YOUR MONTH, PLANNED</span>
-<div class="large-budget">
-<div class="budget-ring">
-<span>40<small>%</small>
-</span>
-</div>
-<p>AED 3,600<strong>left in your budget</strong>
-</p>
-</div>
-<div class="mini-row">
-<span class="widget-icon">
-<svg class="icon">
-<use href="#i-calendar"/>
-</svg>
-</span>
-<div>
-<strong>Internet</strong>
-<span>Monthly bill · due 5 Nov</span>
-</div>
-<b>AED 300</b>
-</div>
-<div class="mini-row">
-<span class="widget-icon">
-<svg class="icon">
-<use href="#i-ring"/>
-</svg>
-</span>
-<div>
-<strong>Groceries</strong>
-<span>AED 600 of AED 1,500</span>
-</div>
-<b>40%</b>
-</div>
-<p class="preview-disclaimer">Budget and bills preview · illustrative records</p>
-</div>
-      <div data-preview="save" class="preview-goal" hidden>
-<span class="goal-symbol">
-<svg class="icon">
-<use href="#i-goal"/>
-</svg>
-</span>
-<span class="widget-label">SAVING WITH PURPOSE</span>
-<p class="goal-name">Our Umrah journey</p>
-<p class="goal-amount">AED 7,500 <span>of AED 15,000</span>
-</p>
-<div class="goal-progress">
-<span>
-</span>
-</div>
-<div class="goal-progress-label">
-<span>Halfway there</span>
-<strong>50%</strong>
-</div>
-<div class="mini-row">
-<span class="widget-icon">
-<svg class="icon">
-<use href="#i-plus"/>
-</svg>
-</span>
-<div>
-<strong>Contribution recorded</strong>
-<span>One step closer to your goal</span>
-</div>
-<b>AED 500</b>
-</div>
-<p class="preview-disclaimer">Savings goal preview · illustrative records</p>
-</div>
-</div>
-</div>
-      <div class="supporting-features" data-stagger>
-<article class="reveal">
-<svg class="icon">
-<use href="#i-wallet"/>
-</svg>
-<h3>Every account, in view.</h3>
-<p>Bring bank, cash and savings balances together. Keep each account in its own currency and choose how to view your totals.</p>
-</article>
-<article class="reveal">
-<svg class="icon">
-<use href="#i-sun"/>
-</svg>
-<h3>Make it feel like yours.</h3>
-<p>Choose your focus during setup. Switch between light and dark themes, and hide your balance when you want more privacy.</p>
-</article>
-<article class="reveal">
-<svg class="icon">
-<use href="#i-shield"/>
-</svg>
-<h3>Money without the noise.</h3>
-<p>No ads. No bank credentials to hand over. Add the records that matter to you, with access tied to your account.</p>
-</article>
-</div>
-    </section>
+  <section id="features" class="tour wrap split" aria-labelledby="tour-title">
+    <div class="copy">
+      <p class="label">Inside the app</p>
+      <h2 id="tour-title">A day with <br>BarakahFlow.</h2>
+      <div class="steps" role="group" aria-label="Explore the app">
+        <button type="button" data-step="home" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-receipt-text" aria-hidden="true"><path d="M13 16H8"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"></path></svg><span>Spending</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <button type="button" data-step="budget" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-pie" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg><span>Budget</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <button type="button" data-step="bills" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg><span>Bills</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <button type="button" data-step="savings" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg><span>Savings</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <button type="button" data-step="wallet" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span>Accounts</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <button type="button" data-step="spending" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-column" aria-hidden="true"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg><span>Insights</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+      </div>
+      <div class="story">
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="step-title">What’s left this month?</h3>
+          <p id="step-text">You have AED 2,911.85 left in your budget. See what changes when you log a café visit.</p>
+        </div>
+        <button type="button" class="try enhanced" id="try"><span>Log AED 35.50</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        <noscript>Set limits, check bills and follow your savings goals from the app.</noscript>
+      </div>
+    </div>
+    <div class="device-area">
+      <div class="rings" aria-hidden="true"></div>
+      <div class="device" id="phone">
+        <img class="current" width="780" height="1688" data-themed="home" src="/assets/home-light.webp" loading="lazy" alt="Home with the Emerald Barakah Card, three accounts, budget and savings.">
+      </div>
+      <button type="button" class="caption expand enhanced"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg> View full tour</button>
+    </div>
+  </section>
 
-    <section class="ritual-section section" aria-labelledby="ritual-title">
-<div class="wrap ritual-layout">
-<div class="ritual-heading reveal">
-<p class="eyebrow">CLARITY IS A PRACTICE</p>
-<h2 id="ritual-title">Come back to<br>
-<span>what matters.</span>
-</h2>
-<p>A guided check-in makes space to look at your money and decide on one useful next step. Your card recognises the progress.</p>
-<a class="text-link" href="https://app.barakahflowapp.com" data-track="launch">Take your first step <svg class="icon">
-<use href="#i-arrow"/>
-</svg>
-</a>
-</div>
-<ol class="ritual-steps">
-<li class="reveal">
-<span class="step-number">01</span>
-<div>
-<h3>Start with your intention.</h3>
-<p>Choose your focus and starting view. Add an account balance now, or come back to it later.</p>
-</div>
-</li>
-<li class="reveal">
-<span class="step-number">02</span>
-<div>
-<h3>Build a picture of your money.</h3>
-<p>Record spending, review balances, and put a plan around bills, budgets or savings.</p>
-</div>
-</li>
-<li class="reveal">
-<span class="step-number">03</span>
-<div>
-<h3>Check in. Keep growing.</h3>
-<p>Review your records and make a thoughtful decision. Accepted check-ins unlock new editions, at your pace.</p>
-</div>
-</li>
-</ol>
-</div>
-</section>
+  <section class="collection" id="cards" aria-labelledby="card-title">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="label">Barakah Cards</p>
+        <h2 id="card-title">A reminder with <br>every check-in.</h2>
+        <p>Review your spending and choose one small change for the week. Each milestone unlocks a new card for your home screen.</p>
+        <p class="fine">An in-app design with no cash value or payment function.</p>
+      </div>
+      <div class="exhibit">
+        <div class="editions">
+          <img width="900" height="568" loading="lazy" class="current" data-themed="essential" src="/assets/essential-light.webp" alt="Essential Barakah Card with the Arabic word Yusr">
+        </div>
+        <div class="switcher">
+          <button class="round" type="button" aria-label="Previous card" data-move="-1"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <div class="swatches" role="group" aria-label="Card edition">
+            <button data-edition="0" aria-label="Essential" aria-pressed="true"></button>
+            <button data-edition="1" aria-label="Emerald" aria-pressed="false"></button>
+            <button data-edition="2" aria-label="Midnight Gold" aria-pressed="false"></button>
+            <button data-edition="3" aria-label="Pearl Platinum" aria-pressed="false"></button>
+          </div>
+          <button class="round" type="button" aria-label="Next card" data-move="1"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </div>
+        <div class="card-caption" aria-live="polite" aria-atomic="true">
+          <h3>Essential <span>· Yusr, ease</span></h3>
+          <p>Your first design, available when you create an account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section id="questions" class="faq-section section wrap" aria-labelledby="faq-title">
-<div class="faq-heading reveal">
-<p class="eyebrow">A LITTLE MORE CLARITY</p>
-<h2 id="faq-title">Good questions.</h2>
-<p>Something else on your mind? <a href="mailto:barakahflowapp@gmail.com">Get in touch.</a>
-</p>
-</div>
-<div class="faq-list reveal">
-<details>
-<summary>Is BarakahFlow free?<span aria-hidden="true">+</span>
-</summary>
-<p>Yes. BarakahFlow is free to use, with no subscription and no ads.</p>
-</details>
-<details>
-<summary>Is a Barakah Card a payment card?<span aria-hidden="true">+</span>
-</summary>
-<p>No. It is a visual part of your financial dashboard and a way to recognise your check-ins. It is not a bank account, payment card, credit product or financial reward.</p>
-</details>
-<details>
-<summary>Do I need to connect my bank?<span aria-hidden="true">+</span>
-</summary>
-<p>No. Add your accounts and balances yourself, then record income and expenses manually. BarakahFlow does not automatically import bank transactions.</p>
-</details>
-<details>
-<summary>How do I unlock the card editions?<span aria-hidden="true">+</span>
-</summary>
-<p>Essential is your starting card. One accepted first check-in unlocks Emerald. Three accepted weekly check-ins after your first unlock Midnight Gold. Eight accepted weekly check-ins in total and two complete financial-period reviews unlock Pearl Platinum. Weekly checks are at least seven days apart. There is no streak to maintain and earned editions stay yours.</p>
-</details>
-<details>
-<summary>Where can I use BarakahFlow?<span aria-hidden="true">+</span>
-</summary>
-<p>Open BarakahFlow in your browser or download the Android APK. On iPhone, open the web app in Safari and use Share, then Add to Home Screen.</p>
-</details>
-<details>
-<summary>How is my data handled?<span aria-hidden="true">+</span>
-</summary>
-<p>Your account data is protected with per-user access controls. BarakahFlow does not sell your data or show ads. The website uses technical analytics and anonymous visit and launch counters. Read the <a href="/privacy-policy.html">privacy policy</a> for data storage, administrative access and deletion details.</p>
-</details>
-</div>
-</section>
-    <section id="get-started" class="download-section wrap" aria-labelledby="download-title">
-<div class="download-panel reveal">
-<div>
-<p class="eyebrow">BEGIN WITH WHAT YOU HAVE</p>
-<h2 id="download-title">Your next small step<br>starts here.</h2>
-<p>Free to use. Ready when you are.</p>
-<div class="download-actions">
-<a class="button" href="https://app.barakahflowapp.com" data-track="launch">Open the free app <svg class="icon">
-<use href="#i-arrow"/>
-</svg>
-</a>
-<a class="button button-secondary" href="/downloads/barakahflow.apk" data-track="apk">
-<svg class="icon">
-<use href="#i-download"/>
-</svg> Download Android APK</a>
-</div>
-<p class="download-note">No install needed on the web. On iPhone: Safari → Share → Add to Home Screen.</p>
-</div>
-<figure class="closing-card">
-<div class="download-card-stage">
-<div class="card-tilt" data-card-tilt>
-<img class="download-card" src="/assets/cards/pearl-platinum.webp" width="900" height="567" loading="lazy" decoding="async" alt="Pearl Platinum, the final Barakah Card edition, with a full arabesque engraving and the Arabic reminder Ihsan, excellence.">
-</div>
-</div>
-<figcaption>Pearl Platinum · final edition</figcaption>
-<button type="button" class="text-link tilt-toggle" data-phone-tilt aria-pressed="false" hidden>Enable phone tilt</button>
-<p class="tilt-status" data-tilt-status role="status"></p>
-</figure>
-</div>
-</section>
-  </main>
-  <footer class="footer wrap">
-<div>
-<a class="brand" href="/" aria-label="BarakahFlow home">
-<img src="/Images/monogram.png" width="32" height="32" alt="">
-<span>Barakah<span class="brand-flow">Flow</span>
-</span>
-</a>
-<p>Mindful money. Everyday barakah.</p>
-</div>
-<nav aria-label="Footer navigation">
-<a href="/privacy-policy.html">Privacy</a>
-<a href="/terms.html">Terms</a>
-<a href="/delete-account">Delete account</a>
-<a href="mailto:barakahflowapp@gmail.com">Contact</a>
-</nav>
-<small>© 2026 BarakahFlow</small>
-</footer>
+  <section class="zakat wrap split" id="zakat" aria-labelledby="zakat-heading">
+    <div class="copy">
+      <p class="label">Zakat calculator preview</p>
+      <h2 id="zakat-heading">How an estimate <br>comes together.</h2>
+      <p>Three questions guide you through the calculation. Explore the steps using sample screens.</p>
+      <div class="questions" role="group" aria-label="Zakat walkthrough">
+        <button type="button" data-zakat="wealth" aria-pressed="true"><span>1</span>What do you own? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <button type="button" data-zakat="zakat" aria-pressed="false"><span>2</span>Which method do you follow? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <button type="button" data-zakat="timing" aria-pressed="false"><span>3</span>Has a full year passed? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+      </div>
+      <p id="explanation" aria-live="polite">Start with cash and savings, then add other assets and debts that apply to you.</p>
+      <p class="fine">Available to select accounts. Estimates are educational. For guidance on your circumstances, consult a qualified scholar.</p>
+    </div>
+    <div class="study">
+      <div class="calculation">
+        <img width="780" height="784" class="current" loading="lazy" src="/assets/wealth-light.webp" data-themed="wealth" alt="Wealth step with the calculator’s sample cash entry.">
+      </div>
+    </div>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+    <div>
+      <p class="label">FAQs</p>
+      <h2 id="faq-title">Good questions.</h2>
+      <a class="text-link" href="/support">Visit support <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+    </div>
+    <div class="answers">
+      <details><summary>Is BarakahFlow free? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. You can use BarakahFlow for free, with no subscription or ads.</p></details>
+      <details><summary>Do I need to connect a bank? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>No. Add your starting balances and record income, expenses and transfers yourself. BarakahFlow doesn’t import transactions, move money or pay your bills.</p></details>
+      <details><summary>How do I unlock Barakah Cards? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Start with Essential. Your first accepted check-in unlocks Emerald, then three accepted weekly check-ins unlock Midnight Gold. Eight accepted weekly check-ins in total and two full financial-period reviews unlock Pearl Platinum.</p><p>Weekly check-ins are at least seven days apart. You keep your editions even if you miss a week.</p></details>
+      <details><summary>Can I pay Zakat through the app? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>No. Where available, the calculator helps you estimate Zakat using your own figures and chosen method. You arrange payment separately. A projection for a future date is different from an estimate due today.</p></details>
+      <details><summary>Where is my information stored? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Your account stores synced records. Some data also stays on your device, including pending changes and any private calculator copies you save. See the <a href="/privacy-policy">Privacy Policy</a> for what’s collected, how it’s used and how to <a href="/delete-account">delete your account</a>.</p></details>
+      <details><summary>Can I use it on my phone? <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. Use the web app on your phone or download the Android APK. On iPhone, open the app in Safari, tap Share and choose Add to Home Screen.</p></details>
+    </div>
+  </section>
+  <section class="start" id="start">
+    <p class="label">Get started</p>
+    <h2>Start with one expense.</h2>
+    <p>Free to use. No bank connection needed.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://app.barakahflowapp.com/" data-track="app">Open web app <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+      <a class="btn secondary" href="/downloads/barakahflow.apk" data-track="apk"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> Android APK</a>
+    </div>
+    <p class="fine">On iPhone, open the web app in Safari and choose Share → Add to Home Screen.</p>
+  </section>
+</main>
+<dialog class="viewer" aria-label="BarakahFlow app tour">
+  <div class="viewer-bar">
+    <span>App tour <span class="count"></span></span>
+    <button type="button" class="round" id="close" aria-label="Close tour" autofocus><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+  </div>
+  <div class="viewer-content">
+    <div class="shot">
+      <div class="slides"><img class="current" data-themed="home" src="/assets/home-light.webp" loading="lazy" width="780" height="1688" alt=""></div>
+      <button type="button" class="spot" aria-label="Follow the highlighted step"></button>
+    </div>
+    <div class="narration">
+      <p class="label">Sample walkthrough</p>
+      <div class="spoken" aria-live="polite" aria-atomic="true">
+        <h2></h2>
+        <p></p>
+      </div>
+      <div class="transport">
+        <div class="timeline" aria-hidden="true"><span></span></div>
+        <div class="playback">
+          <button class="round" aria-label="Previous screen" id="previous"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button>
+          <button class="round" id="play" aria-label="Play tour"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+          <button class="round" aria-label="Next screen" id="next"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="BarakahFlow home"><img src="/assets/mark.png" width="38" height="38" alt=""><span>Barakah<b>Flow</b></span></a>
+      <nav aria-label="Footer">
+        <a href="/support">Support</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/delete-account">Delete account</a>
+      </nav>
+    </div>
+    <div class="wrap footnote"><span>© 2026 BarakahFlow</span><a href="mailto:barakahflowapp@gmail.com">barakahflowapp@gmail.com</a></div>
+  </footer>
 </body>
 </html>
