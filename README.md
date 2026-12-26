@@ -15,7 +15,7 @@ Run `node scripts/preview.mjs` for a local preview with clean URLs. Run `node sc
 
 ## Deployment
 
-The current Android download is **1.3.0 (version code 8)**, updated 12 December 2026. This build keeps the Bāʼ centered while Android adjusts the system bars and the welcome screen loads. It retains the optional Quick Add microphone in Quick Spend. The signed APK uses the same application ID and signing certificate as 1.1.0 and 1.2.0, so either version can upgrade in place. The checksum is published at `downloads/barakahflow.apk.sha256`.
+The current Android download is **1.4.0 (version code 9)**, updated 26 December 2026. On Android 11 and newer, open Menu → App Lock to enable device authentication. The app locks when the screen turns off or after 30 seconds away and hides the Recents preview. The signed APK uses the same application ID and signing certificate as 1.3.0 for in-place updates. The checksum is published at `downloads/barakahflow.apk.sha256`.
 
 Vercel serves the main branch using the clean routes configured in vercel.json.
 
