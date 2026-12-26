@@ -15,7 +15,7 @@ Run `node scripts/preview.mjs` for a local preview with clean URLs. Run `node sc
 
 ## Deployment
 
-The current Android download is **1.4.0 (version code 9)**, updated 26 December 2026. On Android 11 and newer, open Menu → App Lock to enable device authentication. The app locks when the screen turns off or after 30 seconds away and hides the Recents preview. The signed APK uses the same application ID and signing certificate as 1.3.0 for in-place updates. The checksum is published at `downloads/barakahflow.apk.sha256`.
+The current Android download is **1.4.1 (version code 10)**, updated 26 December 2026. This release refreshes the lock screen and the transition back into the app. On Android 11 and newer, open Menu → App Lock to enable device authentication. The app locks when the screen turns off or after 30 seconds away and hides the Recents preview. The signed APK uses the same application ID and signing certificate as 1.4.0 for in-place updates. The checksum is published at `downloads/barakahflow.apk.sha256`.
 
 Vercel serves the main branch using the clean routes configured in vercel.json.
 
